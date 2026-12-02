@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طارش | رفيقك في الدراسة</title>
+<meta name="description" content="طارش: مساعدك الذكي على الواتساب. يذكّرك بواجباتك واختباراتك، ويحفظ محاضراتك، ويلخّصها لك.">
+<link rel="icon" type="image/png" href="logo.png">
+<meta property="og:title" content="طارش | رفيقك في الدراسة">
+<meta property="og:description" content="مساعدك الذكي على الواتساب: تذكير بالواجبات والاختبارات، ودفتر محاضرات، وتلخيص.">
+<meta property="og:image" content="logo.png">
+<style>
+@font-face{font-family:'Saudi';src:url('SaudiWeb-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Saudi';src:url('SaudiWeb-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{--ink:#26215C;--brand:#534AB7;--soft:#EEEDFE;--line:#E6E3F5;--muted:#5A557E;--gold:#EF9F27;--bg:#F7F6FD}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Saudi',Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(247,246,253,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:24px}
+.brand img{width:40px;height:40px;border-radius:12px}
+.nav-links{display:flex;gap:22px;font-size:16px}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--brand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-brand{background:var(--brand);color:#fff}
+.btn-ghost{border:1.5px solid var(--brand);color:var(--brand)}
+.hero{background:var(--ink);color:#fff;padding:72px 0 88px;overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#2F2870;top:-160px;left:-120px}
+.hero .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+.hero-text{flex:1 1 420px}
+.pill{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;font-size:15px;padding:6px 16px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(40px,7vw,68px);line-height:1.2;margin:0 0 12px}
+.hero p{font-size:20px;color:#CECBF6;margin:0 0 28px;max-width:520px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-actions .btn-ghost{border-color:#AFA9EC;color:#fff}
+.phone{flex:0 1 340px;margin:0 auto;background:#ECE5DD;border-radius:32px;padding:18px 14px 22px;border:8px solid #1A1645;color:#111B21}
+.phone-top{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px 12px;margin-bottom:14px}
+.phone-top img{width:36px;height:36px;border-radius:50%}
+.phone-top b{font-size:16px}
+.phone-top span{display:block;font-size:12px;color:#667781}
+.msg{max-width:86%;padding:9px 12px;border-radius:12px;margin:8px 0;font-size:15px;line-height:1.6}
+.msg.in{background:#fff;border-top-right-radius:4px}
+.msg.out{background:#D9FDD3;margin-right:auto;border-top-left-radius:4px}
+.msg small{display:block;text-align:left;color:#667781;font-size:11px}
+section{padding:80px 0}
+.sec-title{text-align:center;margin:0 auto 44px;max-width:640px}
+.sec-title h2{font-size:clamp(28px,4vw,40px);margin:0 0 10px}
+.sec-title p{color:var(--muted);font-size:18px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;text-align:center}
+.stat b{display:block;font-size:44px;color:var(--brand);line-height:1.2}
+.stat span{color:var(--muted);font-size:16px}
+.note{text-align:center;color:var(--muted);font-size:14px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.ico{width:52px;height:52px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.ico svg{width:26px;height:26px;stroke:var(--brand);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin:0 0 8px;font-size:21px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;position:relative}
+.step:before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:20px;margin-bottom:14px}
+.step h3{margin:0 0 6px;font-size:20px}
+.step p{margin:0;color:var(--muted)}
+.trial{background:var(--soft)}
+.trial-box{background:var(--ink);color:#fff;border-radius:28px;padding:48px 32px;text-align:center}
+.trial-box h2{font-size:clamp(28px,4vw,40px);margin:0 0 12px}
+.trial-box p{color:#CECBF6;font-size:18px;margin:0 auto 28px;max-width:560px}
+.faq{max-width:760px;margin:0 auto}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:left;color:var(--brand);font-size:22px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{margin:10px 0 0;color:var(--muted)}
+footer{background:var(--ink);color:#CECBF6;padding:48px 0 32px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:flex-start}
+.foot .brand{color:#fff}
+.socials{display:flex;flex-wrap:wrap;gap:10px}
+.socials a{text-decoration:none;border:1px solid #534AB7;border-radius:999px;padding:8px 16px;font-size:15px;color:#fff}
+.socials a:hover{background:#534AB7}
+.legal{border-top:1px solid #3C3489;margin-top:32px;padding-top:20px;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media (max-width:820px){.grid,.steps,.stats{grid-template-columns:1fr}.nav-links{display:none}section{padding:60px 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><img src="logo.png" alt="شعار طارش">طارش</a>
+    <nav class="nav-links" aria-label="القائمة">
+      <a href="#features">الخدمات</a>
+      <a href="#how">كيف يشتغل</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+    <a class="btn btn-brand" href="https://wa.me/966531964200?text=%D9%87%D9%84%D8%A7%20%D8%B7%D8%A7%D8%B1%D8%B4">جرّبه مجاناً</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="pill">مرحلة التأسيس والتجربة</span>
+      <h1>طارش.. رفيقك في الدراسة</h1>
+      <p>مساعدك الذكي على الواتساب: يذكّرك بواجباتك واختباراتك قبل لا تنساها، ويحفظ محاضراتك، ويلخّصها لك. بدون تطبيقات جديدة، كل شي في محادثة وحدة.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="https://wa.me/966531964200?text=%D9%87%D9%84%D8%A7%20%D8%B7%D8%A7%D8%B1%D8%B4">ابدأ المحادثة على الواتساب</a>
+        <a class="btn btn-ghost" href="#features">وش يسوي طارش؟</a>
+      </div>
+    </div>
+    <div class="phone" aria-label="مثال على محادثة مع طارش">
+      <div class="phone-top"><img src="logo.png" alt=""><div><b>طارش</b><span>رفيقك في الدراسة</span></div></div>
+      <div class="msg out">عندي تقرير إحصاء يوم الأحد<small>9:41 م</small></div>
+      <div class="msg in">أبشر، سجلته ✅ وبذكّرك يوم السبت 👍<small>9:41 م</small></div>
+      <div class="msg in">صباح الخير ☀️ ترى تقرير الإحصاء تسليمه بكرة، خلّصته؟<small>7:30 ص</small></div>
+      <div class="msg out">لا والله 😅 لخّص لي المحاضرة الأخيرة<small>7:32 ص</small></div>
+      <div class="msg in">تم 📝 هذي أهم 5 نقاط..<small>7:32 ص</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>ليش طارش؟</h2>
+      <p>سألنا 61 طالب وطالبة جامعي عن دراستهم، وهذا اللي قالوه:</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>59%</b><span>أكبر مشكلة عندهم تنظيم الوقت</span></div>
+      <div class="stat"><b>51%</b><span>يتابعون واجباتهم من قروب الدفعة</span></div>
+      <div class="stat"><b>67%</b><span>بيستخدمون مساعد على الواتساب كثير أو يومياً</span></div>
+    </div>
+    <p class="note">من استبيان أجراه فريق طارش على طلاب جامعات سعوديين، ديسمبر 2026</p>
+  </div>
+</section>
+
+<section id="features" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>وش يسوي لك طارش؟</h2>
+      <p>كل اللي تحتاجه ترسل له، وهو يتكفّل بالباقي</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M5 3L2 6"/><path d="M19 3l3 3"/></svg></div>
+        <h3>يذكّرك قبل الموعد</h3>
+        <p>واجبات، تقارير، كويزات، اختبارات. يرسل لك قبلها بيوم أو يومين، على الواتساب مو الإيميل.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/><path d="M8 11h6"/></svg></div>
+        <h3>دفتر المحاضرة</h3>
+        <p>اكتب "بدأت محاضرة الرياضيات"، وأرسل صور السبورة والفويسات والملاحظات، وكلها تنحفظ مرتبة برقم المحاضرة وتاريخها.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6"/><path d="M9 15h6"/><path d="M9 7h3"/></svg></div>
+        <h3>يلخّص لك</h3>
+        <p>أرسل ملف PDF أو سلايدات أو صورة، ويرجع لك ملخص مرتب بأهم النقاط.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h6"/><path d="M17 15l2 2 3-4"/></svg></div>
+        <h3>الأهم فالأهم</h3>
+        <p>كل صباح يرتّب لك يومك: وش عندك، ووش الأهم تبدأ فيه حسب مواعيد التسليم.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></div>
+        <h3>كلّمه بالفويس</h3>
+        <p>ما تحب تكتب؟ أرسل فويس: "عندي اختبار أحياء الخميس"، ويفهمك على طول.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 14h6"/><path d="M10 17h4"/></svg></div>
+        <h3>ملف المراجعة</h3>
+        <p>قبل الاختبار: "جمّع لي محاضرات المادة"، ويوصلك ملف مراجعة جاهز.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>كيف يشتغل؟</h2>
+      <p>ثلاث خطوات وتبدأ</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>راسل طارش</h3><p>اضغط زر الواتساب، وتفتح لك المحادثة مباشرة.</p></div>
+      <div class="step"><h3>أرسل له واجباتك</h3><p>بالكتابة أو بالفويس، بكلامك العادي. مثلاً: "عندي تقرير الأحد".</p></div>
+      <div class="step"><h3>ارتاح</h3><p>طارش يتذكّر عنك، ويذكّرك في الوقت الصح.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="trial">
+  <div class="wrap">
+    <div class="trial-box">
+      <h2>جرّب طارش مجاناً</h2>
+      <p>طارش الحين في مرحلة التأسيس والتجربة مع أول مجموعة طلاب. انضم، وجرّبه شهر كامل مجاناً، وساعدنا نطوّره برأيك.</p>
+      <a class="btn btn-gold" href="https://wa.me/966531964200?text=%D9%87%D9%84%D8%A7%20%D8%B7%D8%A7%D8%B1%D8%B4">ابدأ التجربة على الواتساب</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-title"><h2>أسئلة تتكرر</h2></div>
+    <div class="faq">
+      <details><summary>هل أحتاج أنزّل تطبيق؟</summary><p>لا. طارش يشتغل على الواتساب اللي عندك، تراسله مثل أي شخص.</p></details>
+      <details><summary>كم السعر؟</summary><p>خلال فترة التجربة مجاني بالكامل. والأسعار نعلنها بعد التجربة، ويكون فيها اشتراك شهري واشتراك للترم كامل.</p></details>
+      <details><summary>هل بياناتي محفوظة؟</summary><p>نستخدم واجباتك وملفاتك بس عشان نذكّرك ونلخّص لك، وما نشاركها مع أي أحد. وتقدر تطلب حذفها في أي وقت.</p></details>
+      <details><summary>هل طارش يحل الواجبات؟</summary><p>طارش يشرح لك خطوة خطوة لين تفهم وتحلها بنفسك. هدفه يساعدك تتعلم وتنظّم وقتك.</p></details>
+      <details><summary>هل يزعجني بالرسائل؟</summary><p>لا. يرسل لك بس التذكيرات اللي تهمك، وتقدر تحدد وقت نومك وما يرسل لك فيه شي.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#"><img src="logo.png" alt="">طارش</a>
+        <p style="margin:10px 0 0">رفيقك في الدراسة على الواتساب</p>
+      </div>
+      <div>
+        <p style="margin:0 0 10px;color:#fff;font-weight:700">تابعنا: @hi_tarish</p>
+        <div class="socials">
+          <a href="https://wa.me/966531964200">واتساب</a>
+          <a href="https://instagram.com/hi_tarish">انستقرام</a>
+          <a href="https://www.snapchat.com/add/hi_tarish">سناب شات</a>
+          <a href="https://www.tiktok.com/@hi_tarish">تيك توك</a>
+          <a href="https://x.com/hi_tarish">X</a>
+        </div>
+      </div>
+    </div>
+    <div class="legal">
+      <span>صُنع بحب 💚 في السعودية · © 2026 طارش</span>
+      <span><a href="policies.html" style="color:#fff">السياسات والشروط</a> · تواصل: hitarish@gmail.com</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
