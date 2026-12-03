@@ -308,8 +308,8 @@ function renderTasks(){
       <div class="stat"><b>${pending.filter(t => t.due_at && new Date(t.due_at) <= week).length}</b><span>هالأسبوع</span></div>
       <div class="stat"><b>${done.length}</b><span>خلّصتها</span></div>
     </div>
-    <div class="bar"><h2>واجباتي واختباراتي</h2><button class="btn btn-brand btn-sm" type="button" data-act="add">+ أضف واجب أو اختبار</button></div>
-    ${!TASKS.length ? '<div class="empty"><b>🎉</b>ما عندك شي مسجّل. أضفه من هنا أو أرسله لطارش على الواتساب.</div>' : ''}
+    <div class="bar"><h2>واجباتي واختباراتي</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-gold btn-sm" type="button" data-act="syllabus">📄 من خطة المادة</button><button class="btn btn-brand btn-sm" type="button" data-act="add">+ أضف واجب أو اختبار</button></div></div>
+    ${!TASKS.length ? '<div class="empty"><b>🎉</b>ما عندك شي مسجّل.<br>ارفع <b>خطة المادة</b> (Syllabus) وطارش يطلّع لك كل مواعيد الاختبارات والتسليمات للترم كامل.</div>' : ''}
     ${late.length ? '<div class="group">⚠️ فات موعدها</div>' + late.map(item).join('') : ''}
     ${next.length ? '<div class="group">⏰ الجاية</div>' + next.map(item).join('') : ''}
     ${done.length ? '<div class="group">✅ خلّصتها</div>' + done.map(item).join('') : ''}`;
@@ -325,6 +325,7 @@ $('tab-tasks').addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const act = b.dataset.act, t = TASKS.find(x => String(x.id) === b.dataset.id);
   const payload = d => ({ title: d.title.trim(), type: d.type, course_id: nullIf(d.course_id), due_at: d.due_at ? new Date(d.due_at).toISOString() : null });
+  if (act === 'syllabus') return importTasks();
   if (act === 'add') openDlg('واجب أو اختبار جديد', taskForm(), async d => {
     TASKS.push(must(await sb.from('tasks').insert({ ...payload(d), student_id: ST.id, status: 'pending' }).select().single()));
     sortTasks(); renderTasks(); renderAcc(); flash('انضاف ✅ وطارش بيذكّرك فيه');
@@ -460,6 +461,56 @@ function showPreview(sessions, message){
       }))).select());
       SCHED.push(...ins); renderAll(); flash(`انضاف جدولك: ${ins.length} محاضرة ✅`);
     }, 'اعتمد الجدول ✅');
+  $('pvRows').addEventListener('click', e => { if (e.target.closest('[data-rm]')) e.target.closest('[data-row]').remove(); });
+}
+
+/* ================= مواعيد الترم من خطة المادة (ذكاء اصطناعي) ================= */
+function importTasks(){
+  openDlg('📄 مواعيد الترم من خطة المادة', `
+    <p class="muted">ارفع خطة المادة (Syllabus) أو صورة إعلان الدكتور، وطارش يطلّع كل الاختبارات والتسليمات بمواعيدها.</p>
+    <label>المادة</label>${courseSelect('', 'خلّ طارش يعرفها من الملف')}
+    <label>متى بدأ الترم؟ (اختياري، يساعد لو الخطة مكتوبة بالأسابيع)</label><input type="date" name="term_start">
+    <label>الصورة أو الملف</label><input type="file" name="file" accept="image/*,application/pdf" required>
+    <div id="aiMsg" class="muted small" style="margin-top:8px"></div>`, async (d, form) => {
+    const file = form.querySelector('input[type=file]').files[0];
+    $('aiMsg').textContent = 'طارش يقرأ الخطة.. ⏳ (ممكن ياخذ 30 ثانية)';
+    const res = await callAI({ action: 'tasks_from_file', term_start: d.term_start || '', course_hint: courseName(d.course_id), ...(await filePayload(file)) });
+    if (!res.ok || !res.items || !res.items.length) throw new Error(res.message || 'ما لقينا مواعيد في هالملف. جرّب ملف أوضح أو أضف تاريخ بداية الترم.');
+    showTasksPreview(res, d.course_id);
+    return true;
+  }, 'اقرأ الخطة');
+}
+function taskPreviewRow(t, i){
+  const dt = t.date ? `${t.date}T${(t.time || '09:00').slice(0, 5)}` : '';
+  return `<div class="item" data-row style="flex-direction:column;gap:6px">
+    <div style="display:flex;gap:8px;width:100%"><input type="text" name="t${i}" value="${esc(t.title)}" required><button class="ib del" type="button" aria-label="شيل الصف" data-rm>✕</button></div>
+    <div class="row2" style="width:100%"><select name="y${i}">${Object.entries(TYPES).map(([k, v]) => `<option value="${k}" ${k === t.type ? 'selected' : ''}>${v}</option>`).join('')}</select>
+    <input type="datetime-local" name="w${i}" value="${esc(dt)}" required></div></div>`;
+}
+function showTasksPreview(res, courseId){
+  const items = res.items;
+  openDlg('راجع المواعيد 👀', `
+    <p class="muted small">طارش لقى <b>${items.length}</b> موعد${res.course ? ` لمادة <b>${esc(res.course)}</b>` : ''}. راجعها، والمواعيد اللي ما فيها وقت حطينا لها 9 الصبح، عدّلها لو تعرف الوقت.</p>
+    ${res.message ? `<div class="msg ok">${esc(res.message)}</div>` : ''}
+    <label>المادة</label>${courseId ? courseSelect(courseId) : `<input type="text" name="new_course" value="${esc(res.course)}" placeholder="اسم المادة">`}
+    <div id="pvRows" style="margin-top:10px">${items.map(taskPreviewRow).join('')}</div>`, async d => {
+      const rows = [...$('pvRows').querySelectorAll('[data-row]')].map(r => {
+        const g = n => r.querySelector(`[name^="${n}"]`).value.trim();
+        return { title: g('t'), type: g('y'), when: g('w') };
+      }).filter(r => r.title && r.when);
+      if (!rows.length) throw new Error('ما فيه مواعيد للحفظ');
+      let cid = nullIf(d.course_id);
+      const nc = (d.new_course || '').trim();
+      if (!cid && nc) {
+        const found = COURSES.find(c => c.name.trim().toLowerCase() === nc.toLowerCase());
+        if (found) cid = found.id;
+        else { const c = must(await sb.from('courses').insert({ student_id: ST.id, name: nc }).select().single()); COURSES.push(c); cid = c.id; }
+      }
+      const ins = must(await sb.from('tasks').insert(rows.map(r => ({
+        student_id: ST.id, course_id: cid, title: r.title, type: r.type, status: 'pending', due_at: new Date(r.when).toISOString()
+      }))).select());
+      TASKS.push(...ins); sortTasks(); renderAll(); flash(`انضاف ${ins.length} موعد ✅ وطارش بيذكّرك فيها`);
+    }, 'اعتمد المواعيد ✅');
   $('pvRows').addEventListener('click', e => { if (e.target.closest('[data-rm]')) e.target.closest('[data-row]').remove(); });
 }
 
