@@ -8,7 +8,7 @@
 <style>
 @font-face{font-family:'Saudi';src:url('../SaudiWeb-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Saudi';src:url('../SaudiWeb-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
-:root{--ink:#26215C;--brand:#534AB7;--soft:#EEEDFE;--line:#E6E3F5;--muted:#5A557E;--gold:#EF9F27;--bg:#F7F6FD;--red:#C8344B;--green:#1F8A5B}
+:root{--card:#fff;--ink:#26215C;--brand:#534AB7;--soft:#EEEDFE;--line:#E6E3F5;--muted:#5A557E;--gold:#EF9F27;--bg:#F7F6FD;--red:#C8344B;--green:#1F8A5B}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Saudi',Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;min-height:100vh}
 a{color:var(--brand)}
@@ -21,11 +21,11 @@ header{background:var(--ink);color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;border:0;cursor:pointer;text-decoration:none;white-space:nowrap}
 .btn-brand{background:var(--brand);color:#fff}
 .btn-gold{background:var(--gold);color:var(--ink)}
-.btn-ghost{background:#fff;border:1.5px solid var(--brand);color:var(--brand)}
-.btn-danger{background:#fff;border:1.5px solid var(--red);color:var(--red)}
+.btn-ghost{background:var(--card);border:1.5px solid var(--brand);color:var(--brand)}
+.btn-danger{background:var(--card);border:1.5px solid var(--red);color:var(--red)}
 .btn-sm{min-height:36px;padding:0 14px;font-size:14px}
 .btn:disabled{opacity:.55;cursor:default}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:18px 0}
 .center{text-align:center}
 h1{font-size:27px;margin:0 0 6px}
 h2{font-size:20px;margin:0}
@@ -50,15 +50,15 @@ input[type=email]{direction:ltr;text-align:left}
 .pill{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;font-size:13px;padding:2px 12px;border-radius:999px;margin-top:8px}
 .tabs{display:flex;gap:8px;margin:18px 0 4px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .tabs::-webkit-scrollbar{display:none}
-.tab{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap;color:var(--muted)}
+.tab{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap;color:var(--muted)}
 .tab.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 6px;flex-wrap:wrap}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
 .stat b{display:block;font-size:26px;color:var(--brand);line-height:1.3}
 .stat span{font-size:14px;color:var(--muted)}
 .group{font-weight:700;color:var(--muted);font-size:15px;margin:16px 4px 8px}
-.item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
 .item.done{opacity:.6}
 .item.done .t{text-decoration:line-through}
 .dot{width:12px;height:12px;border-radius:50%;margin-top:9px;flex:0 0 12px}
@@ -69,33 +69,33 @@ input[type=email]{direction:ltr;text-align:left}
 .late{color:var(--red);font-weight:700}
 .soon{color:#B86E00;font-weight:700}
 .acts{display:flex;gap:6px;flex:0 0 auto}
-.ib{background:#fff;border:1.5px solid var(--line);border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.ib{background:var(--card);border:1.5px solid var(--line);border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
 .ib:hover{border-color:var(--brand)}
 .ib.ok{color:var(--green)}
 .ib.del:hover{border-color:var(--red)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer;font-size:14px;color:var(--muted)}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer;font-size:14px;color:var(--muted)}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.day{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
 .day.today{border-color:var(--brand);box-shadow:0 0 0 2px var(--soft)}
 .day h3{display:flex;justify-content:space-between;align-items:center}
 .slot{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
 .slot:first-of-type{border-top:0}
 .time{font-weight:700;color:var(--brand);min-width:110px;font-size:15px}
-.next{background:var(--ink);color:#fff;border-radius:18px;padding:16px 18px;margin:14px 0}
+.next{background:linear-gradient(135deg,#26215C,#534AB7);color:#fff;border-radius:24px;padding:16px 18px;margin:14px 0;box-shadow:0 8px 22px rgba(38,33,92,.2)}
 .next small{color:#CECBF6}
 .quota{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:6px}
 .quota i{display:block;height:100%;background:var(--brand)}
 .ficon{width:40px;height:40px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 40px}
-.note{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
 .note:hover{border-color:var(--brand)}
 .note p{margin:4px 0 0;color:var(--muted);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-details.sum{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 16px;margin-bottom:10px}
+details.sum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 16px;margin-bottom:10px}
 details.sum summary{font-weight:700;cursor:pointer}
 .content{white-space:pre-wrap;color:#3A355F;margin-top:10px;font-size:15.5px}
-.empty{text-align:center;color:var(--muted);padding:30px 10px;background:#fff;border:1px dashed var(--line);border-radius:18px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;background:var(--card);border:1px dashed var(--line);border-radius:18px}
 .empty b{display:block;font-size:36px}
-dialog{border:0;border-radius:22px;padding:0;width:min(560px,94vw);color:var(--ink);background:#fff}
+dialog{--ink:#26215C;--muted:#5A557E;--line:#E6E3F5;--soft:#EEEDFE;--card:#fff;--bg:#F7F6FD;border:0;border-radius:22px;padding:0;width:min(560px,94vw);color:var(--ink);background:#fff}
 dialog::backdrop{background:rgba(38,33,92,.45)}
 .dlg-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
 .dlg-b{padding:4px 20px 18px;max-height:70vh;overflow:auto}
@@ -105,6 +105,249 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
 .hide{display:none!important}
 .spin{text-align:center;padding:80px 0;color:var(--muted)}
 @media (max-width:560px){.row2{grid-template-columns:1fr}.time{min-width:92px}}
+
+/* ================= تصميم "البطاقات + طارش" (داكن) ================= */
+body{background:var(--pg)}
+#dashView{--bg:#221D55;--card:#2B2564;--ink:#FFFFFF;--muted:#A9A2E8;--line:rgba(255,255,255,.1);--soft:#3A3380;color:var(--ink)}
+#loginView,#linkView{color:var(--ink)}
+header{background:var(--pg);position:sticky;top:0;z-index:20}
+.nav{height:60px}
+.avatar{width:42px;height:42px;border-radius:14px;background:var(--gold);color:#1B1745;font-weight:700;font-size:18px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.item{border:0;border-inline-start:5px solid var(--cc,transparent);border-radius:18px}
+.card,.day,.note,details.sum,.stat,.tab,.chip{border:0}
+#dashView .ib{background:var(--soft);border-color:transparent;color:var(--ink)}
+#dashView .btn-ghost{background:transparent;border-color:var(--acc);color:var(--ink2)}
+#dashView .btn-danger{background:transparent}
+#dashView .tag{background:var(--soft);color:var(--ink2)}
+#dashView .chip.on{background:var(--onbg);color:var(--onink)}
+#dashView .late{color:#FF9C90}#dashView .soon{color:#FFC861}
+#dashView .msg.ok{background:#1F4F4A;color:#9EF0E6}#dashView .msg.err{background:#5A2333;color:#FFB3BE}
+#dashView .next{background:#EF9F27;color:#2A1A00}#dashView .next small{color:#5C3D00}
+#dashView .day.today{box-shadow:0 0 0 2px var(--acc)}
+#dashView .time{color:var(--ink2)}
+#dashView .stat b{color:var(--ink)}#dashView .stat span{color:var(--muted)}
+#dashView .content{color:var(--ink2)}
+#dashView .quota{background:var(--soft)}#dashView .quota i{background:#2EC4B6}
+#dashView .ficon{background:var(--soft)}
+#dashView input[type=text],#dashView input[type=search],#dashView input[type=datetime-local]{background:var(--bg);border-color:var(--soft);color:var(--ink)}
+.btn{transition:transform .12s ease}
+.btn:active,.qa:active,.bn a:active,.tile:active{transform:scale(.96)}
+.btn-brand{background:var(--acc)}
+section[id^="tab-"]{animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section[id^="tab-"]{animation:none}}
+/* يومي */
+.greet{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.greet .d{font-size:14px;color:var(--muted)}.greet h1{margin:2px 0 0;font-size:25px;line-height:1.25}
+.tsay{display:flex;gap:10px;align-items:flex-end;margin-top:14px;cursor:pointer;background:none;border:0;padding:0;width:100%;text-align:right;color:#fff}
+.face{width:48px;height:48px;border-radius:16px;background:var(--acc);flex:0 0 48px;display:flex;align-items:center;justify-content:center}
+.tsay .tx{flex:1;background:var(--card);border-radius:20px 20px 6px 20px;padding:10px 13px;font-size:14.5px;line-height:1.6}
+.tsay .tx small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.tile{border-radius:28px;padding:16px;border:0;font-family:inherit;text-align:right;cursor:pointer;color:inherit;display:block;width:100%}
+.tile.wide{grid-column:span 2}
+.tile .lb{font-size:13px;font-weight:700;opacity:.8}
+.tile .bg{font-size:48px;font-weight:700;line-height:.95}
+.t-hot{color:#1B1745;display:flex!important;justify-content:space-between;align-items:center;gap:10px}
+.t-ring{background:#2EC4B6;color:#0F3B37;text-align:center}
+.t-now{background:#EF9F27;color:#2A1A00;display:flex!important;flex-direction:column;justify-content:space-between;gap:6px}
+.t-list{background:var(--card);color:var(--ink)}
+.t-list .row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.t-list .row:last-child{border-bottom:0}
+.t-list .row b{flex:1;font-size:15px}.t-list .row span{font-size:13px;color:var(--muted)}
+.t-small{background:var(--card);color:var(--ink);display:flex!important;align-items:center;gap:10px;padding:14px 16px}
+.t-small b{font-size:15px}
+.ring{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:6px auto}
+.ring i{width:60px;height:60px;border-radius:50%;background:#2EC4B6;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:18px}
+#tab-home{padding-bottom:70px}
+.chatbar{position:fixed;left:16px;right:16px;bottom:96px;display:flex;align-items:center;gap:8px;background:#F3F0FF;border-radius:26px;padding:6px;box-shadow:0 10px 26px rgba(0,0,0,.35);z-index:25;border:0;cursor:pointer;font-family:inherit;color:#5A557E;font-size:15px;text-align:right;max-width:560px;margin:0 auto}
+.chatbar .pl{width:40px;height:40px;border-radius:50%;background:var(--ink2);display:flex;align-items:center;justify-content:center;color:#534AB7;font-size:22px;flex:0 0 40px}
+.chatbar .mic{width:44px;height:44px;border-radius:50%;background:#534AB7;display:flex;align-items:center;justify-content:center;flex:0 0 44px}
+/* السوالف */
+.chat{display:flex;flex-direction:column;gap:10px;padding:8px 0 170px}
+.b{max-width:86%;border-radius:6px 20px 20px 20px;padding:10px 13px;font-size:15px;line-height:1.65;background:var(--card);white-space:pre-wrap;overflow-wrap:anywhere}
+.b.u{align-self:flex-end;background:#EF9F27;color:#1B1745;font-weight:700;border-radius:20px 6px 20px 20px}
+.b .acts2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.b .acts2 button{flex:1 1 40%;border:0;background:var(--acc);color:#fff;border-radius:12px;padding:9px 8px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.b .acts2 button.alt{background:transparent;border:1.5px solid #4A4392;color:var(--ink2)}
+.typing{opacity:.7}
+.composer{position:fixed;left:0;right:0;bottom:80px;padding:8px 14px 10px;background:linear-gradient(transparent,var(--pg) 30%);z-index:25;max-width:820px;margin:0 auto}
+.sugg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+.sugg button{flex:none;border:1.5px solid var(--line2);background:var(--pg);border-radius:99px;padding:6px 12px;font-family:inherit;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer}
+.cin{display:flex;gap:8px;align-items:center}
+.cin input{flex:1;height:46px;border:0;border-radius:23px;padding:0 16px;font-family:inherit;font-size:16px;background:#F3F0FF;color:#1B1745}
+.cin .r{width:46px;height:46px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 46px}
+/* شريط التنقل */
+.bn{position:fixed;bottom:12px;left:12px;right:12px;background:var(--card);border-radius:24px;display:flex;justify-content:space-around;align-items:center;padding:8px 6px;z-index:30;max-width:560px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.bn a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;color:var(--ink2);padding:6px 8px;border-radius:16px;cursor:pointer}
+.bn a svg{width:22px;height:22px}
+.bn a.on{background:var(--onbg);color:var(--onink);font-weight:700}
+.bn a.mid{width:56px;height:56px;margin-top:-28px;border-radius:20px;background:var(--acc);border:4px solid var(--pg);padding:0;justify-content:center}
+.bn a.mid.on{background:#EF9F27}
+#dashView main{padding-bottom:110px}
+.tabs{display:none}
+@media (max-width:640px){.greet h1{font-size:23px}}
+
+/* جدول الدراسة */
+.sumrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.sm{background:var(--card);border-radius:18px;padding:12px;text-align:center}
+.sm b{display:block;font-size:24px;line-height:1.2}.sm span{font-size:13px;color:var(--muted)}
+.sm.hl{background:#2EC4B6;color:#0F3B37}.sm.hl span{color:#0F3B37}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.fl{display:flex;flex-direction:column;gap:4px;margin:0;font-weight:400;flex:1 1 150px}
+.fl span{font-size:13px;color:var(--muted)}
+.fl select{padding:9px 12px}
+#dashView select{background:var(--bg);border-color:var(--soft);color:var(--ink)}
+.tbl{background:var(--card);border-radius:20px;overflow:hidden}
+table.sched{width:100%;border-collapse:collapse;font-size:15px}
+.sched th{text-align:right;font-size:13px;font-weight:700;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.12)}
+.sched td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.sched tr:last-child td{border-bottom:0}
+.sched tbody tr:hover{background:rgba(255,255,255,.03)}
+.sched .nw{white-space:nowrap}
+.sched td.ac{width:1%}
+.cdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:8px}
+.dchip{display:inline-block;background:var(--soft);border-radius:8px;padding:1px 8px;font-size:13px;margin:2px 0 2px 4px}
+.dchip.td{background:#EF9F27;color:#1B1745;font-weight:700}
+.daypick{display:flex;flex-wrap:wrap;gap:6px}
+.daypick label{margin:0;font-weight:400}
+.daypick input{position:absolute;opacity:0;pointer-events:none}
+.daypick span{display:inline-block;border:1.5px solid var(--line);border-radius:12px;padding:7px 14px;cursor:pointer}
+.daypick input:checked+span{background:#534AB7;border-color:#534AB7;color:#fff;font-weight:700}
+.daypick input:focus-visible+span{outline:2px solid #534AB7;outline-offset:2px}
+@media (max-width:700px){
+  .sumrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sched thead{display:none}
+  .sched tr{display:grid;grid-template-columns:1fr auto;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .sched td{border:0;padding:3px 0}
+  .sched td:first-child{grid-column:1/-1;font-size:16px}
+  .sched td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";color:var(--muted);font-size:13px}
+  .sched td.ac{grid-column:2;grid-row:2/5;align-self:center}
+}
+
+.talkbtn{display:none}
+.mic2.rec{background:#E0503F!important;color:#fff!important;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,80,63,.6)}70%{box-shadow:0 0 0 12px rgba(224,80,63,0)}100%{box-shadow:0 0 0 0 rgba(224,80,63,0)}}
+@media (min-width:980px){.talkbtn{display:inline-flex}}
+
+.callchip{background:#EF9F27!important;color:#1B1745!important;border-color:#EF9F27!important}
+#call{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 30%,var(--soft) 0%,#1B1745 55%,#100C2E 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+#call.hide{display:none}
+.cbadge{position:absolute;top:18px;background:rgba(239,159,39,.18);color:#FFC861;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700}
+.cface{width:170px;height:170px;border-radius:52px;background:var(--acc);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.cface.listen{box-shadow:0 0 0 0 rgba(46,196,182,.7);animation:ring 1.4s infinite}
+.cface.talk{animation:bob .5s infinite alternate}
+.cface.think{opacity:.8;animation:bob 1s infinite alternate}
+.cface.mute{filter:grayscale(.7)}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(46,196,182,.6)}70%{box-shadow:0 0 0 30px rgba(46,196,182,0)}100%{box-shadow:0 0 0 0 rgba(46,196,182,0)}}
+@keyframes bob{from{transform:scale(1)}to{transform:scale(1.06)}}
+.cstate{color:#9EF0E6;font-size:16px;min-height:24px}
+.ctime{color:#A9A2E8;font-size:14px;direction:ltr}
+.ccap{margin-top:22px;width:min(560px,100%);display:flex;flex-direction:column;gap:8px;min-height:150px;justify-content:flex-end}
+.ccap div{border-radius:16px;padding:9px 13px;font-size:15px;line-height:1.6;max-width:90%}
+.ccap .t{background:rgba(255,255,255,.08);align-self:flex-start}
+.ccap .u{background:#EF9F27;color:#1B1745;align-self:flex-end;font-weight:700}
+.cbtns{display:flex;gap:28px;margin-top:26px}
+.cb{width:68px;height:68px;border-radius:50%;border:0;font-size:28px;cursor:pointer;background:var(--card);color:#fff}
+.cb.off{background:#5A2333}
+.cb.end{background:#E0503F;transform:rotate(135deg)}
+@media (prefers-reduced-motion:reduce){.cface{animation:none!important}}
+
+.seg{display:inline-flex;background:var(--soft);border-radius:99px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:99px;padding:5px 14px;cursor:pointer;color:var(--muted);font:inherit;font-size:14px}
+.seg button.on{background:var(--acc);color:#fff;font-weight:700}
+.gt{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.gt th{color:var(--muted);font-weight:400;font-size:13px;text-align:right;padding:6px}
+.gt td{padding:7px 6px;border-top:1px solid var(--line)}
+.gt input,.gt select{width:auto;max-width:150px;padding:7px 10px}
+input[type=number]{padding:9px 11px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);width:100%;color:inherit;font:inherit}
+#dashView input[type=number]{background:var(--bg);border-color:var(--soft);color:var(--ink)}
+.absrow{padding:12px 0;border-top:1px solid var(--line)}
+.bar2{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
+.bar2 i{display:block;height:100%;background:#2EC4B6;border-radius:9px}.bar2 i.warn{background:#F5A524}.bar2 i.red{background:#EF476F}
+.cnt{display:flex;align-items:center;gap:10px;flex:none}.cnt b{min-width:22px;text-align:center;font-size:18px}
+.cnt button{width:34px;height:34px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:20px;cursor:pointer}
+.tgrid{display:grid;gap:0 16px}
+@media (min-width:980px){.tgrid{grid-template-columns:1fr 1fr}.tgrid .card{margin-top:0}}
+.tm{text-align:center}
+.tmring{width:230px;height:230px;border-radius:50%;margin:16px auto;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.tmring>div{width:200px;height:200px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
+#tmClock{font-size:48px;font-weight:700;direction:ltr}.tmring small{color:var(--muted)}
+.wk{display:flex;gap:6px;align-items:flex-end;height:100px;margin-top:14px}
+.wk div{flex:1;text-align:center;font-size:12px;color:var(--muted)}.wk i{display:block;background:#2EC4B6;border-radius:6px 6px 0 0;min-height:3px;margin-bottom:4px}
+.fc{display:block;width:100%;max-width:none;flex:none;border:0;background:none;padding:0;perspective:1000px;height:250px;cursor:pointer;margin:14px 0;font:inherit}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:21px;line-height:1.6;font-weight:700}
+.fc .f{background:var(--acc);color:#fff}.fc .b{background:#2EC4B6;color:#0F3B37;transform:rotateY(180deg)}
+.t-warn{background:#5A2333!important;color:#FFD3DA}
+@media (prefers-reduced-motion:reduce){.fc .in{transition:none}}
+
+.tut{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;cursor:pointer;color:inherit;font:inherit}
+.tut:hover{border-color:var(--acc)}
+.tav{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:22px;font-weight:700;color:#1B1745;flex:none}
+.tb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.tsubs{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}
+.vb{background:#1F4F4A;color:#9EF0E6;border-radius:99px;padding:0 8px;font-size:12px;font-weight:700}
+.tprice{flex:none;text-align:center;background:var(--soft);border-radius:14px;padding:8px 10px}.tprice b{display:block;font-size:20px}.tprice small{font-size:11px;color:var(--muted)}
+dialog .tprice{background:var(--soft)}
+.dsk,.cphead{display:none!important}
+#dashView.chatmode>main{display:none}
+@media (min-width:980px){
+  #dashView:not(.hide){display:grid;grid-template-columns:230px minmax(0,1fr);align-items:start;min-height:calc(100vh - 60px)}
+  #dashView>main{grid-column:2;grid-row:1;max-width:none;width:100%;padding:26px 34px 60px;margin:0}
+  .bn{grid-column:1;grid-row:1;position:sticky;top:60px;left:auto;right:auto;bottom:auto;margin:0;max-width:none;height:calc(100vh - 60px);border-radius:0;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:22px 14px;box-shadow:none;background:var(--side);border-inline-end:1px solid var(--line)}
+  .bn a{flex-direction:row;gap:12px;font-size:15px;padding:12px 14px;border-radius:14px}
+  .bn a:hover{background:var(--card)}
+  .bn a.on{background:var(--onbg);color:var(--onink)}
+  .bn a.mid{display:none}
+  .bn a.dsk{display:flex!important}
+  #tab-chat:not(.hide){grid-column:2;grid-row:1;display:flex;flex-direction:column;position:sticky;top:60px;height:calc(100vh - 60px)}
+  #tab-chat .chat,#tab-chat .composer,#tab-chat .cphead{width:100%;max-width:860px;margin-inline:auto}
+  .cphead{display:flex!important;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .cphead b{display:block;font-size:16px}.cphead small{color:#7FE3D8;font-size:12px}
+  #tab-chat .chat{flex:1;overflow-y:auto;padding:16px 16px 10px}
+  #tab-chat .b{max-width:92%}
+  .composer{position:static;padding:10px 14px 18px;background:transparent}
+  .chatbar{display:none!important}
+  #dashView .cin input{background:#F3F0FF;border:0;color:#1B1745}
+  header .wrap{max-width:none;padding:0 24px}
+  #tab-home{padding-bottom:0}
+  .greet h1{font-size:30px}
+  .bento{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .tsay{max-width:760px}
+  section[id^="tab-"]:not(#tab-home):not(#tab-chat){max-width:900px}
+}
+@media (min-width:980px) and (max-width:1180px){#dashView:not(.hide){grid-template-columns:200px minmax(0,1fr)}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* ===== ألوان الصفحة (الثيمات) ===== */
+:root{--side:#16123A;--pg:#1B1745;--acc:#7C6BF2;--ink2:#E3DEFF;--line2:#4A4392;--onbg:#fff;--onink:#1B1745}
+html[data-theme] #dashView{--bg:var(--t-bg);--card:var(--t-card);--soft:var(--t-soft);--ink:var(--t-ink,#fff);--muted:var(--t-muted);--line:var(--t-line,rgba(255,255,255,.1))}
+html[data-theme=night]{--side:#08080C;--pg:#0B0B10;--t-bg:#15151C;--t-card:#1D1D26;--t-soft:#2B2B37;--t-muted:#9C9CB0;--ink2:#E6E6F0;--line2:#3A3A48}
+html[data-theme=ocean]{--side:#0A1529;--pg:#0D1A33;--t-bg:#122347;--t-card:#172C56;--t-soft:#22396B;--t-muted:#9DB4DD;--ink2:#DCE7FF;--line2:#2F4A82;--acc:#3D8BFD}
+html[data-theme=green]{--side:#091C1A;--pg:#0C2321;--t-bg:#102F2C;--t-card:#153A36;--t-soft:#1F4B46;--t-muted:#9CCFC8;--ink2:#D9F5F1;--line2:#2C615B;--acc:#1FA595}
+html[data-theme=rose]{--side:#220C1B;--pg:#2A1022;--t-bg:#35142B;--t-card:#421935;--t-soft:#572246;--t-muted:#E0A6C3;--ink2:#FFE0EE;--line2:#6E2E59;--acc:#E5486F}
+html[data-theme=coffee]{--side:#1A120B;--pg:#21170F;--t-bg:#2B1F15;--t-card:#36281B;--t-soft:#4A3726;--t-muted:#D4B99A;--ink2:#F5E6D3;--line2:#5E4630;--acc:#C8823A}
+html[data-theme=light]{--side:#FFFFFF;--pg:#F4F2FC;--t-bg:#FFFFFF;--t-card:#FFFFFF;--t-soft:#ECE9FB;--t-ink:#1B1745;--t-muted:#5A557E;--t-line:rgba(27,23,69,.1);--ink2:#3A3380;--line2:#D4CFF0;--onbg:#1B1745;--onink:#fff;--acc:#6A5AE0}
+html[data-theme=light] .card,html[data-theme=light] .item,html[data-theme=light] .t-small,html[data-theme=light] .t-list,html[data-theme=light] .tut,html[data-theme=light] .bn,html[data-theme=light] .note{box-shadow:0 2px 10px rgba(27,23,69,.07)}
+html[data-theme=light] .brand,html[data-theme=light] header{color:#1B1745}
+html[data-theme=light] .b{background:#fff;color:#1B1745;box-shadow:0 2px 8px rgba(27,23,69,.07)}
+html[data-theme=light] .tsay .tx{color:#1B1745}
+html[data-theme=light] .t-list a{color:var(--acc)!important}
+html[data-theme=light] .vb{background:#E3F6F3;color:#0F6B60}
+html[data-theme=light] .cphead{border-bottom-color:var(--line)!important}html[data-theme=light] .cphead small{color:#0F8A7C}
+html[data-theme=light] #dashView .msg.ok{background:#E3F6F3;color:#0F3B37}
+html[data-theme=light] .bar2,html[data-theme=light] .tmring{background:#ECE9FB}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:8px}
+.th{border:2px solid transparent;border-radius:16px;padding:8px;cursor:pointer;background:none;color:inherit;font:inherit;font-size:13px;text-align:center}
+.th.on{border-color:var(--acc)}
+.th i{display:flex;height:46px;border-radius:12px;margin-bottom:6px;overflow:hidden;align-items:flex-end;padding:6px;gap:4px}
+.th i b{flex:1;height:14px;border-radius:5px}
+.accs{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.acc{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+.acc.on{border-color:var(--ink)}
+.accs input[type=color]{width:42px;height:36px;border:0;background:none;padding:0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -112,6 +355,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
 <header>
   <div class="wrap nav">
     <a class="brand" href="../"><img src="../logo.png" alt="شعار طارش">طارش</a>
+    <div style="display:flex;gap:8px"><button class="avatar hide" id="themeBtn" type="button" aria-label="لون الصفحة" title="لون الصفحة" style="background:rgba(127,127,160,.22)">🎨</button><button class="avatar hide" id="avatarBtn" type="button" aria-label="حسابي" data-goto="acc">ط</button></div>
   </div>
 </header>
 
@@ -155,30 +399,49 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
 
 <!-- ===== اللوحة ===== -->
 <div id="dashView" class="hide">
-  <section class="hello">
-    <div class="wrap">
-      <h1 id="hiName">هلا 👋</h1>
-      <p id="hiSub"></p>
-      <span class="pill" id="planPill"></span>
-    </div>
-  </section>
   <main class="wrap">
     <nav class="tabs" aria-label="الأقسام">
-      <button class="tab on" data-tab="tasks" type="button">⏰ الواجبات</button>
-      <button class="tab" data-tab="sched" type="button">📅 الجدول</button>
-      <button class="tab" data-tab="lib" type="button">📁 المكتبة</button>
-      <button class="tab" data-tab="notes" type="button">📝 المذكرة</button>
       <button class="tab" data-tab="acc" type="button">⚙️ حسابي</button>
     </nav>
     <div id="flash"></div>
-    <section id="tab-tasks"></section>
+    <section id="tab-home"></section>
+    <section id="tab-tasks" class="hide"></section>
     <section id="tab-sched" class="hide"></section>
     <section id="tab-lib" class="hide"></section>
+    <section id="tab-tools" class="hide"></section>
+    <section id="tab-tutors" class="hide"></section>
     <section id="tab-notes" class="hide"></section>
     <section id="tab-acc" class="hide"></section>
   </main>
+  <aside id="tab-chat" class="hide" aria-label="سوالف مع طارش"></aside>
+  <button class="chatbar" id="chatBar" type="button" data-goto="chat"><span class="pl" aria-hidden="true">+</span><span style="flex:1">سولف مع طارش، أو أرسل صورة جدول...</span><span class="mic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></span></button>
+  <nav class="bn" aria-label="التنقل">
+    <a data-goto="home" class="on" href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>يومي</a>
+    <a data-goto="chat" href="#chat" class="dsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M15 10h.01" stroke-linecap="round" stroke-width="2.6"/></svg>سوالف طارش</a>
+    <a data-goto="tasks" href="#tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>واجباتي</a>
+    <a data-goto="chat" class="mid" href="#chat" aria-label="سوالف مع طارش"><svg width="34" height="34" viewBox="0 0 74 74" aria-hidden="true"><circle cx="27" cy="33" r="6" fill="#fff"/><circle cx="47" cy="33" r="6" fill="#fff"/><circle cx="28" cy="34" r="3" fill="#1B1745"/><circle cx="48" cy="34" r="3" fill="#1B1745"/><path d="M28 46 Q37 53 46 46" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg></a>
+    <a data-goto="sched" href="#sched"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>جدولي</a>
+    <a data-goto="lib" href="#lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 012-2h4l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2z"/></svg>مكتبتي</a>
+    <a data-goto="tools" href="#tools" class="dsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>أدواتي</a>
+    <a data-goto="tutors" href="#tutors" class="dsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>مدرّس خصوصي</a>
+    <a data-goto="notes" href="#notes" class="dsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>مذكرتي</a>
+    <a data-goto="acc" href="#acc" class="dsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>حسابي</a>
+  </nav>
 </div>
 
+<div id="call" class="hide" role="dialog" aria-modal="true" aria-label="مكالمة مع طارش">
+  <div class="cbadge">💎 ميزة الباقة المدفوعة</div>
+  <div class="cface" id="cFace"><svg width="120" height="120" viewBox="0 0 74 74" aria-hidden="true"><circle cx="27" cy="33" r="6" fill="#fff"/><circle cx="47" cy="33" r="6" fill="#fff"/><circle cx="28" cy="34" r="3" fill="#1B1745"/><circle cx="48" cy="34" r="3" fill="#1B1745"/><path id="cMouth" d="M28 46 Q37 53 46 46" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="60" cy="14" r="7" fill="#EF9F27"/></svg></div>
+  <h2 style="margin:18px 0 2px;font-size:26px">طارش</h2>
+  <div id="cState" class="cstate">يتصل...</div>
+  <div id="cTime" class="ctime">00:00</div>
+  <div id="cCap" class="ccap"></div>
+  <div class="cbtns">
+    <button type="button" id="cMute" class="cb" aria-label="كتم المايك">🎙️</button>
+    <button type="button" id="cEnd" class="cb end" aria-label="إنهاء المكالمة">📞</button>
+  </div>
+  <div id="cNote" class="muted small" style="margin-top:14px;text-align:center"></div>
+</div>
 <dialog id="dlg">
   <form id="dlgForm" method="dialog">
     <div class="dlg-h"><h2 id="dlgTitle"></h2><button class="x" type="button" id="dlgX" aria-label="إغلاق">×</button></div>
@@ -200,7 +463,7 @@ const QUOTA = 200 * 1024 * 1024;   // 200 ميجا لكل طالب في التج
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 const views = ['loading','loginView','linkView','dashView'];
-const show = v => views.forEach(x => $(x).classList.toggle('hide', x !== v));
+const show = v => { views.forEach(x => $(x).classList.toggle('hide', x !== v)); if (v !== 'dashView') { $('avatarBtn').classList.add('hide'); $('themeBtn').classList.add('hide'); } };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const note = (el, text, ok) => { $(el).innerHTML = `<div class="msg ${ok?'ok':'err'}">${esc(text)}</div>`; };
 function flash(text, ok = true){ note('flash', text, ok); clearTimeout(flash.t); flash.t = setTimeout(() => $('flash').innerHTML = '', 3500); }
@@ -289,7 +552,7 @@ function renderTasks(){
   const next = pending.filter(t => !t.due_at || new Date(t.due_at) >= now);
   const item = t => {
     const d = t.due_at ? new Date(t.due_at) : null, isDone = t.status === 'done';
-    return `<div class="item ${isDone?'done':''}">
+    return `<div class="item ${isDone?'done':''}" style="--cc:${courseColor(t.course_id)}">
       <span class="dot" style="background:${COLORS[t.type]||'#534AB7'}"></span>
       <div class="body"><div class="t">${esc(t.title)}</div>
         <div class="meta"><span class="tag">${esc(TYPES[t.type] || t.type || 'مهمة')}</span>
@@ -347,50 +610,98 @@ $('tab-tasks').addEventListener('click', async e => {
 });
 
 /* ================= الجدول ================= */
+const DSHORT = ['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+const TERM_WEEKS = 15;
+let SF = { course: '', day: '', period: '' };
+const durMin = s => s.end_time ? Math.max(0, mins(s.end_time) - mins(s.start_time)) : 50;
+const fmtHours = m => { const h = m / 60; return (Math.round(h * 10) / 10).toString().replace(/\.0$/, ''); };
+function schedGroups(list){
+  const g = {};
+  list.forEach(s => {
+    const k = [s.course_id || '', s.start_time, s.end_time || '', s.location || ''].join('|');
+    (g[k] = g[k] || { course_id: s.course_id, start_time: s.start_time, end_time: s.end_time, location: s.location, days: [], ids: [] });
+    g[k].days.push(s.day); g[k].ids.push(s.id);
+  });
+  return Object.values(g).map(r => (r.days.sort((x, y) => DAY_ORDER.indexOf(x) - DAY_ORDER.indexOf(y)), r))
+    .sort((x, y) => DAY_ORDER.indexOf(x.days[0]) - DAY_ORDER.indexOf(y.days[0]) || x.start_time.localeCompare(y.start_time));
+}
+function inPeriod(s, p){
+  const m = mins(s.start_time);
+  return !p || (p === 'am' && m < 720) || (p === 'noon' && m >= 720 && m < 960) || (p === 'pm' && m >= 960);
+}
 function renderSched(){
   const box = $('tab-sched'), now = new Date(), today = now.getDay();
   const nowMin = now.getHours() * 60 + now.getMinutes();
-  const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
   let next = null;
   for (let i = 0; i < 7 && !next; i++) {
     const d = (today + i) % 7;
     const list = SCHED.filter(s => s.day === d && (i > 0 || mins(s.start_time) > nowMin)).sort((a, b) => a.start_time.localeCompare(b.start_time));
     if (list.length) next = { s: list[0], i };
   }
-  const slot = s => `<div class="slot"><span class="time">${fmtTime(s.start_time)}${s.end_time ? ' - ' + fmtTime(s.end_time) : ''}</span>
-      <div class="body" style="flex:1"><div class="t">${esc(courseName(s.course_id) || 'محاضرة')}</div>${s.location ? `<div class="meta">📍 ${esc(s.location)}</div>` : ''}</div>
-      <div class="acts"><button class="ib" type="button" aria-label="تعديل" data-act="edit" data-id="${esc(s.id)}">✎</button><button class="ib del" type="button" aria-label="حذف" data-act="del" data-id="${esc(s.id)}">🗑</button></div></div>`;
-  const days = DAY_ORDER.filter(d => d <= 4 || SCHED.some(s => s.day === d));
+  const filtered = SCHED.filter(s => (!SF.course || s.course_id === SF.course) && (SF.day === '' || s.day === Number(SF.day)) && inPeriod(s, SF.period));
+  const rows = schedGroups(filtered);
+  const weekMin = filtered.reduce((a, s) => a + durMin(s), 0);
+  const nCourses = new Set(filtered.map(s => s.course_id)).size;
+  const usedDays = DAY_ORDER.filter(d => SCHED.some(s => s.day === d));
+  const opt = (v, l, cur) => `<option value="${esc(v)}" ${String(v) === String(cur) ? 'selected' : ''}>${esc(l)}</option>`;
   box.innerHTML = `
     ${next ? `<div class="next"><small>${next.i === 0 ? 'محاضرتك الجاية اليوم' : next.i === 1 ? 'محاضرتك الجاية بكرة' : 'محاضرتك الجاية يوم ' + DAYS[next.s.day]}</small>
       <div style="font-size:20px;font-weight:700">${esc(courseName(next.s.course_id) || 'محاضرة')} · ${fmtTime(next.s.start_time)}</div>${next.s.location ? `<small>📍 ${esc(next.s.location)}</small>` : ''}</div>` : ''}
     <div class="bar"><h2>جدولي الدراسي</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-gold btn-sm" type="button" data-act="import">📸 من صورة</button><button class="btn btn-brand btn-sm" type="button" data-act="add">+ أضف محاضرة</button></div></div>
-    ${!SCHED.length ? '<div class="empty"><b>📅</b>جدولك فاضي.<br>صوّر جدولك من نظام الجامعة واضغط <b>📸 من صورة</b>، وطارش يعبّيه لك في ثواني.</div>' :
-      days.map(d => { const list = SCHED.filter(s => s.day === d).sort((a, b) => a.start_time.localeCompare(b.start_time));
-        return `<div class="day ${d === today ? 'today' : ''}"><h3>${DAYS[d]}${d === today ? '<span class="tag">اليوم</span>' : ''}</h3>
-          ${list.length ? list.map(slot).join('') : '<div class="muted small">ما فيه محاضرات 😌</div>'}</div>`; }).join('')}`;
+    ${!SCHED.length ? '<div class="empty"><b>📅</b>جدولك فاضي.<br>صوّر جدولك من نظام الجامعة واضغط <b>📸 من صورة</b>، وطارش يعبّيه لك في ثواني.</div>' : `
+    <div class="sumrow">
+      <div class="sm"><b>${nCourses}</b><span>مواد</span></div>
+      <div class="sm"><b>${filtered.length}</b><span>محاضرة بالأسبوع</span></div>
+      <div class="sm"><b>${fmtHours(weekMin)}</b><span>ساعة بالأسبوع</span></div>
+      <div class="sm hl"><b>${fmtHours(weekMin * TERM_WEEKS)}</b><span>ساعة هذا الترم</span></div>
+    </div>
+    <div class="filters">
+      <label class="fl"><span>المادة</span><select data-f="course">${opt('', 'كل المواد', SF.course)}${COURSES.map(c => opt(c.id, c.name, SF.course)).join('')}</select></label>
+      <label class="fl"><span>اليوم</span><select data-f="day">${opt('', 'كل الأيام', SF.day)}${usedDays.map(d => opt(d, DAYS[d], SF.day)).join('')}</select></label>
+      <label class="fl"><span>الوقت</span><select data-f="period">${opt('', 'كل الأوقات', SF.period)}${opt('am', 'صباحي (قبل 12)', SF.period)}${opt('noon', 'ظهر (12 - 4)', SF.period)}${opt('pm', 'مسائي (بعد 4)', SF.period)}</select></label>
+      ${SF.course || SF.day !== '' || SF.period ? '<button class="btn btn-ghost btn-sm" type="button" data-act="clear">مسح الفلترة</button>' : ''}
+    </div>
+    ${rows.length ? `<div class="tbl"><table class="sched">
+      <thead><tr><th>المادة</th><th>الأيام</th><th>الوقت</th><th>الساعات</th><th>القاعة</th><th></th></tr></thead>
+      <tbody>${rows.map((r, i) => `<tr>
+        <td data-l="المادة"><span class="cdot" style="background:${courseColor(r.course_id)}"></span><b>${esc(courseName(r.course_id) || 'محاضرة')}</b></td>
+        <td data-l="الأيام">${r.days.map(d => `<span class="dchip ${d === today ? 'td' : ''}">${DSHORT[d]}</span>`).join('')}</td>
+        <td data-l="الوقت" class="nw">${fmtTime(r.start_time)}${r.end_time ? ' - ' + fmtTime(r.end_time) : ''}</td>
+        <td data-l="الساعات" class="nw">${fmtHours(durMin(r) * r.days.length)} س/أسبوع</td>
+        <td data-l="القاعة">${esc(r.location || '—')}</td>
+        <td class="ac"><div class="acts"><button class="ib" type="button" aria-label="تعديل" data-act="edit" data-g="${i}">✎</button><button class="ib del" type="button" aria-label="حذف" data-act="del" data-g="${i}">🗑</button></div></td>
+      </tr>`).join('')}</tbody></table></div>` : '<div class="empty">ما فيه محاضرات تطابق الفلترة 🔍</div>'}
+    <p class="muted small">* ساعات الترم تقديرية: ساعات الأسبوع × ${TERM_WEEKS} أسبوع.</p>`}`;
+  box._rows = rows;
+  box.querySelectorAll('[data-f]').forEach(el => el.addEventListener('change', () => { SF[el.dataset.f] = el.value; renderSched(); }));
 }
-function schedForm(s = {}){
-  return `<label>المادة</label>${courseSelect(s.course_id, 'اختر المادة')}
+function schedForm(r = {}){
+  const days = r.days || [];
+  return `<label>المادة</label>${courseSelect(r.course_id, 'اختر المادة')}
     <p class="muted small" style="margin:4px 0 0">المادة مو موجودة؟ أضفها من ⚙️ حسابي.</p>
-    <label>اليوم</label><select name="day">${DAY_ORDER.map(d => `<option value="${d}" ${d===(s.day ?? 0)?'selected':''}>${DAYS[d]}</option>`).join('')}</select>
-    <div class="row2"><div><label>من</label><input type="time" name="start_time" required value="${esc((s.start_time || '').slice(0, 5))}"></div>
-    <div><label>إلى</label><input type="time" name="end_time" value="${esc((s.end_time || '').slice(0, 5))}"></div></div>
-    <label>المكان (اختياري)</label><input type="text" name="location" maxlength="80" value="${esc(s.location)}" placeholder="مثلاً: مبنى 6، قاعة 2ب">`;
+    <label>الأيام</label><div class="daypick">${DAY_ORDER.map(d => `<label><input type="checkbox" name="d${d}" ${days.includes(d) ? 'checked' : ''}><span>${DSHORT[d]}</span></label>`).join('')}</div>
+    <div class="row2"><div><label>من</label><input type="time" name="start_time" required value="${esc((r.start_time || '').slice(0, 5))}"></div>
+    <div><label>إلى</label><input type="time" name="end_time" value="${esc((r.end_time || '').slice(0, 5))}"></div></div>
+    <label>القاعة (اختياري)</label><input type="text" name="location" maxlength="80" value="${esc(r.location)}" placeholder="مثلاً: مبنى 6، قاعة 2ب">`;
+}
+async function saveGroup(d, old){
+  const days = DAY_ORDER.filter(x => d['d' + x]);
+  if (!days.length) throw new Error('اختر يوم واحد على الأقل');
+  const base = { student_id: ST.id, course_id: nullIf(d.course_id), start_time: d.start_time, end_time: nullIf(d.end_time), location: nullIf(d.location.trim()) };
+  if (old) { for (const id of old.ids) must(await sb.from('schedule').delete().eq('id', id)); SCHED = SCHED.filter(s => !old.ids.includes(s.id)); }
+  const ins = must(await sb.from('schedule').insert(days.map(day => ({ ...base, day }))).select());
+  SCHED.push(...ins); renderSched();
 }
 $('tab-sched').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
-  const s = SCHED.find(x => String(x.id) === b.dataset.id);
-  const payload = d => ({ course_id: nullIf(d.course_id), day: Number(d.day), start_time: d.start_time, end_time: nullIf(d.end_time), location: nullIf(d.location.trim()) });
+  const r = b.dataset.g !== undefined ? $('tab-sched')._rows[Number(b.dataset.g)] : null;
   if (b.dataset.act === 'import') return importSchedule();
-  if (b.dataset.act === 'add') openDlg('محاضرة جديدة', schedForm(), async d => {
-    SCHED.push(must(await sb.from('schedule').insert({ ...payload(d), student_id: ST.id }).select().single())); renderSched(); flash('انضافت للجدول ✅');
-  });
-  if (b.dataset.act === 'edit') openDlg('تعديل المحاضرة', schedForm(s), async d => {
-    must(await sb.from('schedule').update(payload(d)).eq('id', s.id)); Object.assign(s, payload(d)); renderSched(); flash('تم التعديل ✅');
-  });
-  if (b.dataset.act === 'del') openDlg('حذف', '<p>تبي تحذف هالمحاضرة من الجدول؟</p>', async () => {
-    must(await sb.from('schedule').delete().eq('id', s.id)); SCHED = SCHED.filter(x => x !== s); renderSched();
+  if (b.dataset.act === 'clear') { SF = { course: '', day: '', period: '' }; return renderSched(); }
+  if (b.dataset.act === 'add') openDlg('محاضرة جديدة', schedForm(), async d => { await saveGroup(d); flash('انضافت للجدول ✅'); });
+  if (b.dataset.act === 'edit') openDlg('تعديل المحاضرة', schedForm(r), async d => { await saveGroup(d, r); flash('تم التعديل ✅'); });
+  if (b.dataset.act === 'del') openDlg('حذف', `<p>تحذف "<b>${esc(courseName(r.course_id) || 'المحاضرة')}</b>" (${r.days.map(x => DSHORT[x]).join('، ')}) من الجدول؟</p>`, async () => {
+    for (const id of r.ids) must(await sb.from('schedule').delete().eq('id', id));
+    SCHED = SCHED.filter(s => !r.ids.includes(s.id)); renderSched();
   }, 'احذف');
 });
 
@@ -514,6 +825,37 @@ function showTasksPreview(res, courseId){
   $('pvRows').addEventListener('click', e => { if (e.target.closest('[data-rm]')) e.target.closest('[data-row]').remove(); });
 }
 
+/* ================= محاضرة مسجّلة ← نص وملخص ================= */
+function lectureFromAudio(){
+  openDlg('🎙️ لخّص محاضرة (صوت أو فيديو)', `
+    <p class="muted">ارفع <b>تسجيل صوتي</b> للمحاضرة (من تطبيق التسجيل في جوالك)، أو <b>فيديو المحاضرة</b> (مثل المحاضرات المسجّلة في البلاك بورد). طارش يحوّلها لنص، ويطلّع لك ملخص ونقاط مهمة، ويحفظها في مكتبة المادة 📚</p>
+    <label>المادة</label>${courseSelect('', 'اختر المادة')}
+    <label>رقم المحاضرة أو عنوانها (اختياري)</label><input type="text" name="title" maxlength="80" placeholder="مثلاً: محاضرة 5 - الاحتمالات">
+    <label>ملف الصوت أو الفيديو (الحد 20 ميجا)</label><input type="file" name="file" accept="audio/*,video/*" required>
+    <div class="msg" style="background:#FFF6E5;color:#7A4B00">⚖️ تأكد إن دكتور المادة يسمح بتسجيل المحاضرة.</div>
+    <div id="aiMsg" class="muted small"></div>`, async (d, form) => {
+    const file = form.querySelector('input[type=file]').files[0];
+    if (file.size > 20 * 1048576) throw new Error('الملف أكبر من 20 ميجا. سجّل بجودة "عادية" أو قسّم المحاضرة لجزئين 🙏');
+    const chk = await callAI({ action: 'lecture_from_audio', check: true });
+    if (!chk.available) throw new Error('تلخيص التسجيلات بيتفعّل قريباً 🎙️ نعلمك أول ما يجهز!');
+    const ext = (file.name.split('.').pop() || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8);
+    const path = `${ST.id}/${crypto.randomUUID()}${ext ? '.' + ext : ''}`;
+    $('aiMsg').textContent = 'جاري رفع التسجيل.. ⏫';
+    const up = await sb.storage.from('library').upload(path, file, { contentType: file.type || undefined });
+    if (up.error) throw new Error('ما قدرنا نرفع التسجيل: ' + up.error.message);
+    const title = d.title.trim() || ('محاضرة ' + new Date().toLocaleDateString('ar-SA-u-ca-gregory', { day: 'numeric', month: 'long' }));
+    FILES.unshift(must(await sb.from('files').insert({ student_id: ST.id, course_id: nullIf(d.course_id), folder: 'محاضرات', name: title + (/^video/.test(file.type) ? ' (فيديو).' : ' (تسجيل).') + (ext || 'm4a'), path, size: file.size, mime: file.type || null }).select().single()));
+    $('aiMsg').textContent = 'طارش يسمع المحاضرة ويكتبها.. 🎧 (المحاضرة الطويلة تاخذ دقايق)';
+    const res = await callAI({ action: 'lecture_from_audio', path, course_hint: courseName(d.course_id), title });
+    const content = `${res.summary || ''}${res.points && res.points.length ? '\n\n📌 أهم النقاط:\n' + res.points.map(p => '• ' + p).join('\n') : ''}${res.questions && res.questions.length ? '\n\n❓ أسئلة متوقعة:\n' + res.questions.map((q, i) => (i + 1) + '. ' + q).join('\n') : ''}`;
+    NOTES.unshift(must(await sb.from('notes').insert({ student_id: ST.id, course_id: nullIf(d.course_id), title: '🎙️ ' + title, content, updated_at: new Date().toISOString() }).select().single()));
+    renderLib(); renderNotes();
+    openDlg('✅ جاهز: ' + title, `<div class="content" style="color:#3A355F;max-height:50vh;overflow:auto">${esc(content)}</div>
+      <p class="muted small">انحفظ الملخص في 📝 مذكرتي، والتسجيل في 📁 مكتبتي.</p>`, async () => { goTab('chat'); userSays('اختبرني على ' + title); }, 'اختبرني عليها 🔥');
+    return true;
+  }, 'ارفع ولخّص');
+}
+
 /* ================= المكتبة ================= */
 let libCourse = 'all';
 function ficon(f){
@@ -524,11 +866,11 @@ function ficon(f){
 function renderLib(){
   const box = $('tab-lib'), used = FILES.reduce((a, f) => a + Number(f.size || 0), 0);
   const list = FILES.filter(f => libCourse === 'all' || (libCourse === 'none' ? !f.course_id : f.course_id === libCourse));
-  const row = f => `<div class="item"><span class="ficon">${ficon(f)}</span>
+  const row = f => `<div class="item" style="--cc:${courseColor(f.course_id)}"><span class="ficon">${ficon(f)}</span>
       <div class="body"><div class="t">${esc(f.name)}</div><div class="meta">${f.course_id ? `<span>📚 ${esc(courseName(f.course_id))}</span>` : ''}<span>${fmtSize(f.size || 0)}</span><span>${fmtShort(f.created_at || Date.now())}</span></div></div>
-      <div class="acts"><button class="ib" type="button" aria-label="تحميل" title="تحميل" data-act="get" data-id="${esc(f.id)}">⬇</button><button class="ib del" type="button" aria-label="حذف" title="حذف" data-act="del" data-id="${esc(f.id)}">🗑</button></div></div>`;
+      <div class="acts"><button class="ib" type="button" aria-label="اختبرني من الملف" title="اختبرني منه" data-act="quiz" data-id="${esc(f.id)}">🎯</button><button class="ib" type="button" aria-label="بطاقات مراجعة" title="سوّ بطاقات منه" data-act="cards" data-id="${esc(f.id)}">🃏</button><button class="ib" type="button" aria-label="تحميل" title="تحميل" data-act="get" data-id="${esc(f.id)}">⬇</button><button class="ib del" type="button" aria-label="حذف" title="حذف" data-act="del" data-id="${esc(f.id)}">🗑</button></div></div>`;
   box.innerHTML = `
-    <div class="bar"><h2>مكتبتي</h2><button class="btn btn-brand btn-sm" type="button" data-act="up">+ ارفع ملفات</button></div>
+    <div class="bar"><h2>مكتبتي</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-gold btn-sm" type="button" data-act="lecture">🎙️ لخّص محاضرة (صوت أو فيديو)</button><button class="btn btn-brand btn-sm" type="button" data-act="up">+ ارفع ملفات</button></div></div>
     <div class="muted small">استخدمت ${fmtSize(used)} من ${fmtSize(QUOTA)}</div>
     <div class="quota"><i style="width:${Math.min(100, used / QUOTA * 100).toFixed(1)}%"></i></div>
     <div class="chips"><button class="chip ${libCourse==='all'?'on':''}" type="button" data-c="all">الكل</button>
@@ -550,6 +892,9 @@ $('tab-lib').addEventListener('click', async e => {
     const r = await sb.storage.from('library').remove([f.path]); if (r.error) throw new Error(r.error.message);
     must(await sb.from('files').delete().eq('id', f.id)); FILES = FILES.filter(x => x !== f); renderLib(); flash('انحذف الملف');
   }, 'احذف');
+  if (b.dataset.act === 'lecture') return lectureFromAudio();
+  if (b.dataset.act === 'quiz') return quizFromFile(f);
+  if (b.dataset.act === 'cards') return makeDeck(f);
   if (b.dataset.act === 'up') openDlg('ارفع ملفات', `
       <label>المادة</label>${courseSelect(libCourse !== 'all' && libCourse !== 'none' ? libCourse : '')}
       <label>المجلد</label><select name="folder">${FOLDERS.map(x => `<option>${x}</option>`).join('')}</select>
@@ -578,7 +923,7 @@ function renderNotes(){
   const match = n => !q || ((n.title || '') + ' ' + (n.content || '') + ' ' + courseName(n.course_id)).includes(q);
   const list = NOTES.filter(match), sums = SUMS.filter(s => !q || ((s.title || '') + ' ' + (s.content || '')).includes(q));
   box.innerHTML = `
-    <div class="bar"><h2>مذكرتي</h2><button class="btn btn-brand btn-sm" type="button" data-act="add">+ ملاحظة جديدة</button></div>
+    <div class="bar"><h2>مذكرتي</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-gold btn-sm" type="button" data-act="scan">📸 صوّر ملاحظاتك الورقية</button><button class="btn btn-brand btn-sm" type="button" data-act="add">+ ملاحظة جديدة</button></div></div>
     <input type="search" id="noteSearch" placeholder="🔍 دوّر في ملاحظاتك وملخصاتك" value="${esc(noteQ)}">
     <div style="margin-top:12px"></div>
     ${!list.length && !sums.length ? `<div class="empty"><b>📝</b>${q ? 'ما لقينا شي.' : 'اكتب ملاحظاتك هنا: أفكار، أسئلة للدكتور، أشياء تبي تراجعها.'}</div>` : ''}
@@ -598,6 +943,7 @@ $('tab-notes').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const n = NOTES.find(x => String(x.id) === b.dataset.id);
   const payload = d => ({ title: d.title.trim() || null, course_id: nullIf(d.course_id), content: d.content, updated_at: new Date().toISOString() });
+  if (b.dataset.act === 'scan') return scanNote();
   if (b.dataset.act === 'add') openDlg('ملاحظة جديدة', noteForm(), async d => {
     NOTES.unshift(must(await sb.from('notes').insert({ ...payload(d), student_id: ST.id }).select().single())); renderNotes(); flash('انحفظت ✅');
   });
@@ -622,6 +968,7 @@ function renderAcc(){
         <div class="row2"><div><label>الجامعة</label><input type="text" name="university" maxlength="80" value="${esc(ST.university)}"></div>
         <div><label>التخصص</label><input type="text" name="major" maxlength="80" value="${esc(ST.major)}"></div></div>
         <button class="btn btn-brand btn-sm" type="submit" style="margin-top:14px">حفظ</button></form></div>
+    <div class="card" id="themeCard"><h2>🎨 لون الصفحة</h2>${themePicker()}</div>
     <div class="card"><div class="bar" style="margin-top:0"><h2>موادي</h2><button class="btn btn-brand btn-sm" type="button" data-act="addc">+ أضف مادة</button></div>
       ${COURSES.length ? COURSES.map(c => { const n = TASKS.filter(t => t.course_id === c.id && t.status !== 'done').length;
         return `<div class="item"><span class="dot" style="background:var(--brand)"></span><div class="body"><div class="t">${esc(c.name)}</div><div class="meta">${n ? n + ' مهام باقية' : 'ما عليك شي فيها 👌'}</div></div>
@@ -660,33 +1007,646 @@ $('tab-acc').addEventListener('click', async e => {
   }, 'احذف نهائياً');
 });
 
-/* ================= التحميل والتوجيه ================= */
-function renderHello(){
-  $('hiName').textContent = 'هلا ' + (ST.name ? ST.name.split(' ')[0] : '') + ' 👋';
-  $('hiSub').textContent = [ST.university, ST.major].filter(Boolean).join(' · ') || 'رفيقك في الدراسة';
-  $('planPill').textContent = PLANS[ST.plan] || ST.plan || '';
+/* ================= أدواتي ================= */
+let TOOLS = toolsDefaults(), toolsRowExists = false, tool = 'gpa', saveT = null;
+function toolsDefaults(d){
+  d = d || {};
+  return { gpa: Object.assign({ scale: 5, prevGpa: '', prevHrs: '', c: {} }, d.gpa), abs: Object.assign({ pct: 25, c: {} }, d.abs),
+    study: Object.assign({ log: [], len: 25 }, d.study), decks: d.decks || [], theme: d.theme || null };
 }
-function renderAll(){ renderHello(); renderTasks(); renderSched(); renderLib(); renderNotes(); renderAcc(); }
+function saveTools(){
+  clearTimeout(saveT);
+  saveT = setTimeout(async () => {
+    const p = { data: TOOLS, updated_at: new Date().toISOString() };
+    const r = toolsRowExists ? await sb.from('student_tools').update(p).eq('student_id', ST.id) : await sb.from('student_tools').insert({ student_id: ST.id, ...p });
+    if (r.error) flash('ما قدرنا نحفظ أدواتك: ' + r.error.message, false); else toolsRowExists = true;
+  }, 600);
+}
+const TOOL_TABS = [['gpa', '🧮 المعدل'], ['abs', '🚫 الغياب'], ['timer', '⏱️ ذاكر'], ['cards', '🃏 بطاقات واختبارات']];
+function renderTools(){
+  const box = $('tab-tools'); if (!box || !ST) return;
+  box.innerHTML = `<div class="bar"><h2>أدواتي</h2></div>
+    <div class="chips">${TOOL_TABS.map(([k, l]) => `<button class="chip ${tool === k ? 'on' : ''}" type="button" data-tool-tab="${k}">${l}</button>`).join('')}</div>
+    <div id="toolBody">${tool === 'gpa' ? gpaView() : tool === 'abs' ? absView() : tool === 'timer' ? timerView() : cardsView()}</div>`;
+  if (tool === 'timer') tmPaint();
+}
+
+/* ---------- 🧮 حاسبة المعدل ---------- */
+const GRADES = ['A+', 'A', 'B+', 'B', 'C+', 'C', 'D+', 'D', 'F'];
+const PTS = { 5: [5, 4.75, 4.5, 4, 3.5, 3, 2.5, 2, 1], 4: [4, 3.75, 3.5, 3, 2.5, 2, 1.5, 1, 0] };
+const gpaPoints = (g, s) => { const i = GRADES.indexOf(g); return i < 0 ? null : PTS[s][i]; };
+function gpaLabel(v, s){
+  const t = s === 5 ? [4.5, 3.75, 2.75, 2] : [3.5, 2.75, 1.75, 1];
+  return v >= t[0] ? 'ممتاز 🏆' : v >= t[1] ? 'جيد جداً 🔥' : v >= t[2] ? 'جيد 👍' : v >= t[3] ? 'مقبول' : 'تحت المقبول ⚠️';
+}
+function gpaCalc(){
+  const G = TOOLS.gpa, s = Number(G.scale) === 4 ? 4 : 5; let pts = 0, hrs = 0;
+  COURSES.forEach(c => { const x = G.c[c.id] || {}; const h = Number(x.h ?? 3), p = gpaPoints(x.g, s); if (h > 0 && p != null) { pts += h * p; hrs += h; } });
+  const ph = Number(G.prevHrs) || 0, pg = Number(G.prevGpa), prevOk = G.prevGpa !== '' && !isNaN(pg) && ph > 0 && pg <= s;
+  const den = (prevOk ? ph : 0) + hrs;
+  return { s, hrs, term: hrs ? pts / hrs : null, cum: den ? ((prevOk ? pg * ph : 0) + pts) / den : null, total: den };
+}
+function gpaOut(){
+  const g = gpaCalc(), f = v => v == null ? '–' : v.toFixed(2);
+  return `<div class="sm hl"><b>${f(g.term)}</b><span>معدل الترم${g.term != null ? ' · ' + gpaLabel(g.term, g.s) : ''}</span></div>
+    <div class="sm"><b>${f(g.cum)}</b><span>المعدل التراكمي${g.cum != null ? ' · ' + gpaLabel(g.cum, g.s) : ''}</span></div>
+    <div class="sm"><b>${g.hrs}</b><span>ساعات الترم</span></div>`;
+}
+function gpaView(){
+  const G = TOOLS.gpa, s = Number(G.scale) === 4 ? 4 : 5;
+  return `<div class="card">
+    <div class="bar" style="margin-top:0"><h3 style="margin:0">🧮 حاسبة المعدل</h3><div class="seg">${[5, 4].map(x => `<button type="button" data-scale="${x}" class="${s === x ? 'on' : ''}">من ${x}</button>`).join('')}</div></div>
+    <div class="sumrow" id="gpaOut" style="grid-template-columns:repeat(3,minmax(0,1fr))">${gpaOut()}</div>
+    ${COURSES.length ? `<table class="gt"><thead><tr><th>المادة</th><th>الساعات</th><th>التقدير المتوقع</th></tr></thead><tbody>
+      ${COURSES.map(c => { const x = G.c[c.id] || {}; return `<tr><td><span class="dot" style="background:${courseColor(c.id)};display:inline-block;margin-left:6px"></span>${esc(c.name)}</td>
+        <td><input type="number" min="0" max="12" step="1" data-gh="${esc(c.id)}" value="${esc(String(x.h ?? 3))}" aria-label="ساعات ${esc(c.name)}"></td>
+        <td><select data-gg="${esc(c.id)}" aria-label="تقدير ${esc(c.name)}"><option value="">—</option>${GRADES.map((g, i) => `<option value="${g}" ${x.g === g ? 'selected' : ''}>${g} (${PTS[s][i]})</option>`).join('')}</select></td></tr>`; }).join('')}
+      </tbody></table>` : '<div class="empty"><b>📚</b>أضف موادك من حسابي أول.</div>'}
+    <div class="row2" style="margin-top:6px"><div><label>معدلك التراكمي السابق</label><input type="number" step="0.01" min="0" max="${s}" data-gp="prevGpa" value="${esc(G.prevGpa)}" placeholder="مثلاً 4.12"></div>
+      <div><label>ساعاتك المجتازة قبل هالترم</label><input type="number" step="1" min="0" data-gp="prevHrs" value="${esc(G.prevHrs)}" placeholder="مثلاً 45"></div></div>
+    <p class="muted small">غيّر التقديرات وشوف وش يصير معدلك 👀 التقديرات حسب نظام الجامعات السعودية (A+ = ${PTS[s][0]}).</p></div>`;
+}
+
+/* ---------- 🚫 الغياب والحرمان ---------- */
+function absRows(){
+  const pct = Number(TOOLS.abs.pct) || 25;
+  return COURSES.map(c => {
+    const wk = SCHED.filter(x => x.course_id === c.id).length, total = wk * TERM_WEEKS, absent = Number(TOOLS.abs.c[c.id] || 0);
+    const allowed = Math.floor(total * pct / 100), used = total ? absent / total * 100 : 0, left = allowed - absent;
+    const st = !total ? 'none' : used >= pct || left < 0 ? 'red' : used >= pct * 0.6 ? 'warn' : 'ok';
+    return { c, wk, total, absent, allowed, used, left, st };
+  }).filter(r => r.st !== 'none' || r.absent);
+}
+function absView(){
+  const pct = Number(TOOLS.abs.pct) || 25, rows = absRows();
+  const msg = r => r.st === 'red' ? '<span class="late">⛔ وصلت حد الحرمان! كلّم الدكتور أو شؤون الطلاب</span>'
+    : r.st === 'warn' ? `<span class="soon">⚠️ انتبه، باقي لك ${Math.max(0, r.left)} غياب بس</span>` : `باقي لك ${r.left} غياب`;
+  return `<div class="card">
+    <div class="bar" style="margin-top:0"><h3 style="margin:0">🚫 عدّاد الغياب</h3>
+      <div style="display:flex;align-items:center;gap:6px"><span class="small muted">نسبة الحرمان</span><input type="number" min="5" max="50" data-abspct value="${pct}" style="width:70px" aria-label="نسبة الحرمان"><span class="small muted">%</span></div></div>
+    ${rows.length ? rows.map(r => `<div class="absrow">
+      <div style="display:flex;align-items:center;gap:10px"><span class="dot" style="background:${courseColor(r.c.id)}"></span>
+        <div style="flex:1;min-width:0"><b>${esc(r.c.name)}</b><div class="meta"><span>${r.wk} بالأسبوع · ${r.total} محاضرة بالترم</span><span>${msg(r)}</span></div></div>
+        <div class="cnt"><button type="button" data-abs="-1" data-id="${esc(r.c.id)}" aria-label="نقّص غياب">−</button><b>${r.absent}</b><button type="button" data-abs="1" data-id="${esc(r.c.id)}" aria-label="زد غياب">+</button></div></div>
+      <div class="bar2"><i class="${r.st}" style="width:${Math.min(100, r.total ? r.used / pct * 100 : 0).toFixed(0)}%"></i></div></div>`).join('')
+      : '<div class="empty"><b>📅</b>أضف جدولك أول، وطارش يحسب عدد محاضرات كل مادة تلقائياً.</div>'}
+    <p class="muted small">* عدد المحاضرات من جدولك × ${TERM_WEEKS} أسبوع. نسبة الحرمان تختلف بين الجامعات (غالباً 25%)، وبعضها يحسبها بالساعات. تأكد من لائحة جامعتك 🙏</p></div>`;
+}
+
+/* ---------- ⏱️ مؤقت المذاكرة + ستريك ---------- */
+const ymdL = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+function streak(){
+  const days = new Set(TOOLS.study.log.map(x => x.d)); const d = new Date(); let n = 0;
+  if (!days.has(ymdL(d))) d.setDate(d.getDate() - 1);
+  while (days.has(ymdL(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+const TM = { mode: 'focus', running: false, endAt: 0, left: 25 * 60000, course: '' };
+const BASE_TITLE = document.title;
+const tmLen = () => (TM.mode === 'focus' ? Number(TOOLS.study.len || 25) : Number(TOOLS.study.len) >= 45 ? 10 : 5) * 60000;
+const tmLeft = () => TM.running ? Math.max(0, TM.endAt - Date.now()) : TM.left;   // بالوقت الحقيقي، عشان لو انقفلت الشاشة ما يضيع
+const mmss = ms => { const s = Math.ceil(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+function tmPaint(){
+  document.title = TM.running ? `⏱️ ${mmss(tmLeft())} · طارش` : BASE_TITLE;
+  const el = $('tmClock'); if (!el) return;
+  el.textContent = mmss(tmLeft());
+  const done = 1 - tmLeft() / tmLen(), col = TM.mode === 'focus' ? '#EF9F27' : '#2EC4B6';
+  $('tmRing').style.background = `conic-gradient(${col} ${(done * 360).toFixed(1)}deg, rgba(255,255,255,.08) 0)`;
+  $('tmGo').textContent = TM.running ? '⏸ وقّف' : tmLeft() < tmLen() ? '▶ كمّل' : '▶ ابدأ';
+}
+function tmBeep(){ try { const a = new (window.AudioContext || window.webkitAudioContext)(); [0, .35, .7].forEach(t => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.2, a.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + t + .3); o.start(a.currentTime + t); o.stop(a.currentTime + t + .3); }); } catch {} }
+function tmTick(){
+  if (TM.running && tmLeft() <= 0) {
+    TM.running = false; tmBeep();
+    if (TM.mode === 'focus') {
+      const m = Math.round(tmLen() / 60000);
+      TOOLS.study.log.push({ d: ymdL(new Date()), m, c: TM.course || null }); saveTools();
+      flash(`كفو! 🔥 ذاكرت ${m} دقيقة. خذ بريك ☕`); TM.mode = 'break';
+    } else { flash('خلص البريك، يلا نرجع 💪'); TM.mode = 'focus'; }
+    TM.left = tmLen();
+    if (tool === 'timer' && !$('tab-tools').classList.contains('hide')) renderTools();
+  }
+  tmPaint();
+}
+setInterval(() => { if (TM.running) tmTick(); }, 500);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tmTick(); });
+function timerView(){
+  const log = TOOLS.study.log, today = ymdL(new Date()), st = streak();
+  const todayMin = log.filter(x => x.d === today).reduce((a, x) => a + x.m, 0);
+  const week = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const k = ymdL(d);
+    return { k, l: i === 6 ? 'اليوم' : DAYS[d.getDay()].replace('ال', ''), m: log.filter(x => x.d === k).reduce((a, x) => a + x.m, 0) }; });
+  const max = Math.max(60, ...week.map(w => w.m)), weekMin = week.reduce((a, w) => a + w.m, 0);
+  const len = Number(TOOLS.study.len || 25);
+  return `<div class="tgrid">
+    <div class="card tm">
+      <div class="seg">${[25, 45, 60].map(x => `<button type="button" data-tmlen="${x}" class="${len === x ? 'on' : ''}">${x} د</button>`).join('')}</div>
+      <div class="tmring" id="tmRing"><div><span id="tmClock">--:--</span><small>${TM.mode === 'focus' ? 'وقت مذاكرة 📖' : 'بريك ☕'}</small></div></div>
+      <div style="max-width:280px;margin:0 auto">${courseSelect(TM.course, 'وش بتذاكر؟').replace('<select ', '<select data-tmc ')}</div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:12px"><button class="btn btn-gold" type="button" id="tmGo" data-tm="go">▶ ابدأ</button><button class="btn btn-ghost" type="button" data-tm="reset">↺ من جديد</button></div>
+      <p class="muted small" style="margin-bottom:0">${len} دقيقة مذاكرة، بعدها ${len >= 45 ? 10 : 5} دقايق بريك. يكمّل يحسب حتى لو قفلت الشاشة.</p></div>
+    <div class="card">
+      <div class="sumrow" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0">
+        <div class="sm hl"><b>🔥 ${st}</b><span>${st === 1 ? 'يوم' : 'أيام'} ستريك</span></div>
+        <div class="sm"><b>${todayMin}</b><span>دقيقة اليوم</span></div><div class="sm"><b>${(weekMin / 60).toFixed(1)}</b><span>ساعة هالأسبوع</span></div></div>
+      <div class="wk">${week.map(w => `<div><i style="height:${Math.round(w.m / max * 70)}px" title="${w.m} دقيقة"></i>${w.l}</div>`).join('')}</div>
+      <p class="muted small" style="margin-bottom:0">${st ? `لا تكسر الستريك! ذاكر ولو ${len} دقيقة اليوم 💪` : 'ذاكر جلسة وحدة اليوم وابدأ الستريك 🔥'}</p></div></div>`;
+}
+
+/* ---------- 🃏 بطاقات المراجعة + 🎯 الاختبار التجريبي ---------- */
+let DECK = null;
+const isOffice = f => /word|presentation|powerpoint|msword|officedocument/i.test(f.mime || '') || /\.(docx?|pptx?)$/i.test(f.name || '');
+const isReadable = f => /pdf|image/i.test(f.mime || '') || /\.(pdf|jpe?g|png|webp|heic)$/i.test(f.name || '');
+const OFFICE_MSG = 'ملفات Word والبوربوينت احفظها PDF أول (حفظ باسم ← PDF) وارفعها، وطارش يقرأها 🙏';
+function fileOptions(sel){ return FILES.filter(isReadable).map(f => `<option value="${esc(f.id)}" ${String(f.id) === String(sel) ? 'selected' : ''}>${ficon(f)} ${esc(f.name)}</option>`).join(''); }
+function pickFileDlg(title, okText, sel, extra, go){
+  openDlg(title, `
+    <label>من مكتبتك</label><select name="fid"><option value="">— أو ارفع ملف جديد تحت —</option>${fileOptions(sel)}</select>
+    <label>أو ملف جديد (PDF أو صورة)</label><input type="file" name="file" accept="image/*,application/pdf">
+    ${extra || ''}<div id="pkMsg" class="muted small" style="margin-top:8px"></div>`, async (d, form) => {
+    const file = form.querySelector('input[type=file]').files[0], f = FILES.find(x => String(x.id) === d.fid);
+    if (!file && !f) throw new Error('اختر ملف من مكتبتك أو ارفع واحد');
+    if (file && isOffice({ name: file.name, mime: file.type })) throw new Error(OFFICE_MSG);
+    return go(d, file, f);
+  }, okText);
+}
+async function srcPayload(file, f){ return file ? { ...(await filePayload(file)), name: file.name } : { path: f.path, name: f.name, mime: f.mime }; }
+function makeDeck(pre){
+  if (pre && isOffice(pre)) return flash(OFFICE_MSG, false);
+  pickFileDlg('🃏 بطاقات مراجعة من ملف', 'سوّ البطاقات', pre && pre.id,
+    `<label>كم بطاقة؟</label><select name="n"><option>10</option><option selected>15</option><option>25</option></select>`, async (d, file, f) => {
+      $('pkMsg').textContent = 'طارش يقرأ الملف ويطلّع أهم الأسئلة.. ⏳';
+      const res = await callAI({ action: 'flashcards', n: Number(d.n), ...(await srcPayload(file, f)) });
+      if (!res.cards || !res.cards.length) throw new Error(res.message || 'ما قدرنا نطلّع بطاقات من هالملف');
+      const deck = { id: 'd' + Date.now(), title: res.title || (file || f).name, course_id: f ? f.course_id : null, cards: res.cards, at: new Date().toISOString() };
+      TOOLS.decks.unshift(deck); saveTools();
+      tool = 'cards'; DECK = { id: deck.id, i: 0, flip: false, known: 0, miss: [] , order: deck.cards.map((_, i) => i) };
+      goTab('tools'); flash(`جهزت ${deck.cards.length} بطاقة 🃏`);
+    });
+}
+function quizFromFile(pre){
+  if (pre && isOffice(pre)) return flash(OFFICE_MSG, false);
+  const go = (name, id) => { goTab('chat'); userSays('اختبرني من ملف: ' + name, 'quiz:file:' + id); };
+  if (pre) return go(pre.name, pre.id);
+  pickFileDlg('🎯 اختبار تجريبي من ملف', 'اختبرني 🔥', '', '', async (d, file, f) => {
+    if (f) { closeDlg(); go(f.name, f.id); return true; }
+    $('pkMsg').textContent = 'نرفع الملف لمكتبتك أول..';
+    const ext = (file.name.split('.').pop() || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8);
+    const path = `${ST.id}/${crypto.randomUUID()}${ext ? '.' + ext : ''}`;
+    const up = await sb.storage.from('library').upload(path, file, { contentType: file.type || undefined });
+    if (up.error) throw new Error(up.error.message);
+    const row = must(await sb.from('files').insert({ student_id: ST.id, folder: 'مراجعات', name: file.name, path, size: file.size, mime: file.type || null }).select().single());
+    FILES.unshift(row); renderLib(); closeDlg(); go(row.name, row.id); return true;
+  });
+}
+function cardsView(){
+  const deck = DECK && TOOLS.decks.find(x => x.id === DECK.id);
+  if (deck) {
+    if (DECK.i >= DECK.order.length) return `<div class="card" style="text-align:center"><div style="font-size:50px">${DECK.known === DECK.order.length ? '🏆' : '💪'}</div>
+      <h2>عرفت ${DECK.known} من ${DECK.order.length}</h2><p class="muted">${DECK.miss.length ? 'راجع اللي ما عرفتها مرة ثانية وتثبت.' : 'وحش! كلها صح 🔥'}</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${DECK.miss.length ? '<button class="btn btn-gold" type="button" data-dk="miss">🔁 راجع اللي ما عرفتها</button>' : ''}
+      <button class="btn btn-ghost" type="button" data-dk="again">من البداية</button><button class="btn btn-ghost" type="button" data-dk="close">رجوع</button></div></div>`;
+    const c = deck.cards[DECK.order[DECK.i]];
+    return `<div class="card"><div class="bar" style="margin-top:0"><b>${esc(deck.title)}</b><button class="ib" type="button" data-dk="close" aria-label="رجوع">✕</button></div>
+      <div class="muted small">${DECK.i + 1} من ${DECK.order.length} · اضغط البطاقة عشان تشوف الجواب</div>
+      <div class="quota" style="margin:8px 0"><i style="width:${(DECK.i / DECK.order.length * 100).toFixed(0)}%"></i></div>
+      <button type="button" class="fc ${DECK.flip ? 'flip' : ''}" data-dk="flip" aria-label="اقلب البطاقة"><div class="in"><div class="f">${esc(c.q)}</div><div class="b">${esc(c.a)}</div></div></button>
+      <div style="display:flex;gap:8px;justify-content:center"><button class="btn btn-ghost" type="button" data-dk="no">🔁 ما عرفتها</button><button class="btn btn-gold" type="button" data-dk="yes">عرفتها ✅</button></div></div>`;
+  }
+  return `<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-gold" type="button" data-dk="new">🃏 سوّ بطاقات من ملف</button><button class="btn btn-brand" type="button" data-dk="quiz">🎯 اختبار تجريبي من ملف</button></div>
+    <p class="muted small" style="margin-bottom:0">طارش يقرأ PDF والصور (حتى صور السبورة). ملفات Word والبوربوينت احفظها PDF أول.</p></div>
+    ${TOOLS.decks.length ? TOOLS.decks.map(d => `<div class="item" style="--cc:${courseColor(d.course_id)}"><span class="ficon">🃏</span>
+      <div class="body"><div class="t">${esc(d.title)}</div><div class="meta"><span>${d.cards.length} بطاقة</span>${d.course_id ? `<span>📚 ${esc(courseName(d.course_id))}</span>` : ''}<span>${fmtShort(d.at)}</span></div></div>
+      <div class="acts"><button class="btn btn-brand btn-sm" type="button" data-dk="open" data-id="${esc(d.id)}">راجع</button><button class="ib del" type="button" data-dk="del" data-id="${esc(d.id)}" aria-label="حذف">🗑</button></div></div>`).join('')
+    : '<div class="empty"><b>🃏</b>ما عندك بطاقات للحين. اختر ملف محاضرة وطارش يحوّله بطاقات سؤال وجواب.</div>'}`;
+}
+
+/* ---------- الأحداث ---------- */
+$('tab-tools').addEventListener('click', e => {
+  const tt = e.target.closest('[data-tool-tab]'); if (tt) { tool = tt.dataset.toolTab; return renderTools(); }
+  const sc = e.target.closest('[data-scale]'); if (sc) { TOOLS.gpa.scale = Number(sc.dataset.scale); saveTools(); return renderTools(); }
+  const ab = e.target.closest('[data-abs]'); if (ab) { const id = ab.dataset.id; TOOLS.abs.c[id] = Math.max(0, Number(TOOLS.abs.c[id] || 0) + Number(ab.dataset.abs)); saveTools(); return renderTools(); }
+  const tl = e.target.closest('[data-tmlen]'); if (tl) { if (TM.running) return flash('وقّف المؤقت أول', false); TOOLS.study.len = Number(tl.dataset.tmlen); TM.mode = 'focus'; TM.left = tmLen(); saveTools(); return renderTools(); }
+  const tm = e.target.closest('[data-tm]');
+  if (tm) { if (tm.dataset.tm === 'go') { if (TM.running) { TM.left = tmLeft(); TM.running = false; } else { TM.endAt = Date.now() + TM.left; TM.running = true; } }
+    else { TM.running = false; TM.mode = 'focus'; TM.left = tmLen(); renderTools(); } return tmPaint(); }
+  const dk = e.target.closest('[data-dk]'); if (!dk) return;
+  const a = dk.dataset.dk, deck = DECK && TOOLS.decks.find(x => x.id === DECK.id);
+  if (a === 'new') return makeDeck();
+  if (a === 'quiz') return quizFromFile();
+  if (a === 'open') { const d = TOOLS.decks.find(x => x.id === dk.dataset.id); DECK = { id: d.id, i: 0, flip: false, known: 0, miss: [], order: d.cards.map((_, i) => i).sort(() => Math.random() - .5) }; }
+  if (a === 'del') { if (!confirm('تحذف البطاقات؟')) return; TOOLS.decks = TOOLS.decks.filter(x => x.id !== dk.dataset.id); saveTools(); }
+  if (a === 'close') DECK = null;
+  if (a === 'flip') DECK.flip = !DECK.flip;
+  if (a === 'yes' || a === 'no') { if (a === 'yes') DECK.known++; else DECK.miss.push(DECK.order[DECK.i]); DECK.i++; DECK.flip = false; }
+  if (a === 'miss') DECK = { ...DECK, i: 0, known: 0, flip: false, order: DECK.miss, miss: [] };
+  if (a === 'again') DECK = { ...DECK, i: 0, known: 0, flip: false, order: deck.cards.map((_, i) => i), miss: [] };
+  renderTools();
+});
+$('tab-tools').addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.gh) { (TOOLS.gpa.c[t.dataset.gh] = TOOLS.gpa.c[t.dataset.gh] || {}).h = t.value === '' ? 0 : Number(t.value); }
+  else if (t.dataset.gg) { (TOOLS.gpa.c[t.dataset.gg] = TOOLS.gpa.c[t.dataset.gg] || {}).g = t.value; }
+  else if (t.dataset.gp) { TOOLS.gpa[t.dataset.gp] = t.value; }
+  else if (t.hasAttribute('data-abspct')) { const v = Number(t.value); if (v >= 5 && v <= 50) { TOOLS.abs.pct = v; saveTools(); clearTimeout(t._r); t._r = setTimeout(() => { renderTools(); const n = document.querySelector('[data-abspct]'); n.focus(); }, 700); } return; }
+  else if (t.hasAttribute('data-tmc')) { TM.course = t.value; return; }
+  else return;
+  saveTools(); const o = $('gpaOut'); if (o) o.innerHTML = gpaOut();
+});
+
+/* ---------- 📸 تصوير الملاحظات الورقية ---------- */
+function scanNote(){
+  openDlg('📸 صوّر ملاحظاتك', `
+    <p class="muted">صوّر دفترك أو ورقة الملاحظات، وطارش يحوّل خطك لنص تقدر تعدّل عليه وتدوّر فيه.</p>
+    <label>الصورة</label><input type="file" name="file" accept="image/*" required>
+    <label>المادة</label>${courseSelect('')}
+    <div id="scMsg" class="muted small" style="margin-top:8px"></div>`, async (d, form) => {
+    const file = form.querySelector('input[type=file]').files[0];
+    $('scMsg').textContent = 'طارش يقرأ خطك.. ✍️⏳';
+    const res = await callAI({ action: 'note_from_image', ...(await filePayload(file)), course_hint: courseName(d.course_id) });
+    if (!res.content) throw new Error(res.message || 'ما قدرنا نقرأ الصورة. صوّرها بإضاءة أحسن وقريبة.');
+    openDlg('راجع النص 👀', `${res.unclear ? `<div class="msg ok">فيه ${res.unclear} كلمة ما وضحت لي، حطيت جنبها [؟] راجعها 🙏</div>` : ''}
+      <label>العنوان</label><input type="text" name="title" maxlength="140" value="${esc(res.title || '')}">
+      <input type="hidden" name="course_id" value="${esc(d.course_id || '')}">
+      <label>النص</label><textarea name="content" required>${esc(res.content)}</textarea>`, async d2 => {
+      NOTES.unshift(must(await sb.from('notes').insert({ student_id: ST.id, title: d2.title.trim() || null, course_id: nullIf(d2.course_id), content: d2.content, updated_at: new Date().toISOString() }).select().single()));
+      renderNotes(); flash('انحفظت في مذكرتك ✅');
+    });
+    return true;
+  }, 'اقرأ خطي');
+}
+
+/* ================= 👨‍🏫 مدرّس خصوصي ================= */
+let TUTORS = [], TREQ = [], tutQ = '', tutSub = 'all', tutMode = 'all';
+const TMODES = { online: 'أونلاين 💻', inperson: 'حضوري 📍' };
+const TSTAT = { pending: ['بانتظار رد المعلم ⏳', 'soon'], accepted: ['أكّد المعلم ✅', 'ok'], declined: ['اعتذر المعلم', 'late'], done: ['خلصت الحصة 🎓', ''] };
+const norm = x => String(x || '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
+function tutorMatchesCourse(t, name){ const n = norm(name); return (t.subjects || []).some(s => n.includes(norm(s)) || norm(s).includes(n)); }
+function renderTutors(){
+  const box = $('tab-tutors'); if (!box || !ST) return;
+  const q = norm(tutQ.trim());
+  const list = TUTORS.filter(t => (tutSub === 'all' || tutorMatchesCourse(t, courseName(tutSub)))
+    && (tutMode === 'all' || (t.modes || []).includes(tutMode))
+    && (!q || norm(t.name + ' ' + (t.subjects || []).join(' ') + ' ' + t.bio + ' ' + (t.background || '')).includes(q)))
+    .sort((a, b) => b.rating - a.rating);
+  const card = t => `<button class="tut" type="button" data-tut="${esc(t.id)}">
+      <span class="tav" style="background:${CCOLORS[(t.name.charCodeAt(3) || 0) % CCOLORS.length]}">${esc(t.name.replace(/^أ\.\s*/, '').charAt(0))}</span>
+      <span class="tb"><b>${esc(t.name)}${t.verified ? ' <span class="vb" title="هويته ومؤهله موثّقة من طارش">✔ موثّق</span>' : ''}</b>
+        <span class="meta"><span>${esc(t.background || '')}</span></span>
+        <span class="tsubs">${(t.subjects || []).slice(0, 4).map(s => `<span class="tag">${esc(s)}</span>`).join('')}</span>
+        <span class="meta"><span>⭐ ${Number(t.rating).toFixed(1)} · ${t.sessions} حصة</span><span>${(t.modes || []).map(m => TMODES[m]).join(' · ')}${t.city ? ' · ' + esc(t.city) : ''}</span></span></span>
+      <span class="tprice"><b>${t.price}</b><small>ريال/ساعة</small></span></button>`;
+  box.innerHTML = `<div class="bar"><h2>👨‍🏫 مدرّس خصوصي</h2><button class="btn btn-ghost btn-sm" type="button" data-ta="apply">تبي تدرّس في طارش؟</button></div>
+    <div class="msg ok" style="margin-top:10px">💳 <b>الدفع مستقل عن اشتراكك:</b> تتفق مع المعلم وتدفع له مباشرة بعد ما يأكد الحصة. المعلمين يشرحون ويراجعون معك، ما يحلون الواجبات عنك 🤝</div>
+    ${TREQ.length ? `<div class="group">📬 طلباتي (${TREQ.length})</div>${TREQ.map(r => { const t = TUTORS.find(x => x.id === r.tutor_id) || {}; const [l, cls] = TSTAT[r.status] || TSTAT.pending;
+      return `<div class="item"><span class="ficon">👨‍🏫</span><div class="body"><div class="t">${esc(t.name || 'معلم')} · ${esc(r.subject || '')}</div>
+        <div class="meta"><span class="${cls}">${l}</span><span>${r.when_at ? fmtDate(new Date(r.when_at)) : ''}</span><span>${TMODES[r.mode] || ''}</span><span>${r.hours || 1} ساعة · ${(r.hours || 1) * (t.price || 0)} ريال</span></div></div>
+        <div class="acts">${r.status === 'accepted' ? `<button class="btn btn-gold btn-sm" type="button" data-ta="contact" data-id="${esc(r.id)}">تواصل وادفع</button>` : ''}${r.status === 'pending' ? `<button class="ib del" type="button" data-ta="cancel" data-id="${esc(r.id)}" aria-label="إلغاء الطلب">✕</button>` : ''}</div></div>`; }).join('')}` : ''}
+    <div class="group">دوّر معلم</div>
+    <input type="search" id="tutSearch" placeholder="🔍 مادة، اسم، أو تخصص" value="${esc(tutQ)}">
+    <div class="chips"><button class="chip ${tutSub === 'all' ? 'on' : ''}" type="button" data-ts="all">كل المواد</button>
+      ${COURSES.map(c => `<button class="chip ${tutSub === c.id ? 'on' : ''}" type="button" data-ts="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>
+    <div class="chips" style="margin-top:0">${[['all', 'الكل'], ['online', TMODES.online], ['inperson', TMODES.inperson]].map(([k, l]) => `<button class="chip ${tutMode === k ? 'on' : ''}" type="button" data-tm2="${k}">${l}</button>`).join('')}</div>
+    <div class="tgrid">${list.length ? list.map(card).join('') : '<div class="empty"><b>🔎</b>ما لقينا معلم بهالمواصفات للحين. جرّب مادة ثانية، وأول ما ينضم معلم لها نعلمك.</div>'}</div>`;
+  const inp = $('tutSearch');
+  inp.addEventListener('input', () => { tutQ = inp.value; const pos = inp.selectionStart; renderTutors(); const n = $('tutSearch'); n.focus(); n.setSelectionRange(pos, pos); });
+}
+function tutorProfile(t){
+  const mine = COURSES.find(c => tutorMatchesCourse(t, c.name));
+  openDlg(t.name, `
+    <div style="display:flex;gap:12px;align-items:center"><span class="tav" style="background:#7C6BF2;color:#fff">${esc(t.name.replace(/^أ\.\s*/, '').charAt(0))}</span>
+      <div><b>${esc(t.background || '')}</b><div class="muted small">⭐ ${Number(t.rating).toFixed(1)} · ${t.sessions} حصة · ${t.price} ريال/ساعة${t.verified ? ' · ✔ موثّق' : ''}</div></div></div>
+    <p>${esc(t.bio || '')}</p>
+    <div class="tsubs">${(t.subjects || []).map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div>
+    <h3 style="margin-top:16px">اطلب حصة</h3>
+    <label>المادة</label><input type="text" name="subject" required maxlength="80" value="${esc(mine ? mine.name : (t.subjects || [''])[0])}">
+    <div class="row2"><div><label>الموعد اللي يناسبك</label><input type="datetime-local" name="when" required></div>
+      <div><label>كم ساعة؟</label><select name="hours"><option value="1">ساعة</option><option value="1.5">ساعة ونص</option><option value="2">ساعتين</option></select></div></div>
+    <label>نوع الحصة</label><select name="mode">${(t.modes || []).map(m => `<option value="${m}">${TMODES[m]}</option>`).join('')}</select>
+    <label>وش تبي تركّز عليه؟ (اختياري)</label><input type="text" name="note" maxlength="200" placeholder="مثلاً: الفصل الرابع قبل الميد">
+    <p class="muted small">الطلب يروح للمعلم، ولما يأكد يطلع لك رقمه عشان تتفقون وتدفع له مباشرة. طارش ما ياخذ منك أي مبلغ.</p>`, async d => {
+    const row = must(await sb.from('tutor_requests').insert({ student_id: ST.id, tutor_id: t.id, subject: d.subject.trim(), when_at: new Date(d.when).toISOString(), hours: Number(d.hours), mode: d.mode, note: d.note.trim() || null, status: 'pending' }).select().single());
+    TREQ.unshift(row); renderTutors(); flash(`أرسلنا طلبك لـ${t.name} 📨 نعلمك أول ما يرد`);
+  }, 'أرسل الطلب');
+}
+$('tab-tutors').addEventListener('click', async e => {
+  const s = e.target.closest('[data-ts]'); if (s) { tutSub = s.dataset.ts; return renderTutors(); }
+  const m = e.target.closest('[data-tm2]'); if (m) { tutMode = m.dataset.tm2; return renderTutors(); }
+  const c = e.target.closest('[data-tut]'); if (c) return tutorProfile(TUTORS.find(t => String(t.id) === c.dataset.tut));
+  const b = e.target.closest('[data-ta]'); if (!b) return;
+  const r = TREQ.find(x => String(x.id) === b.dataset.id), t = r && TUTORS.find(x => x.id === r.tutor_id);
+  if (b.dataset.ta === 'cancel') { if (!confirm('تلغي الطلب؟')) return; must(await sb.from('tutor_requests').delete().eq('id', r.id)); TREQ = TREQ.filter(x => x !== r); renderTutors(); flash('انلغى الطلب'); }
+  if (b.dataset.ta === 'contact') openDlg('تواصل مع ' + t.name, `
+    <p>أكّد ${esc(t.name)} حصتك ✅<br><b>${esc(r.subject)}</b> · ${fmtDate(new Date(r.when_at))} · ${r.hours} ساعة</p>
+    <div class="msg ok">المبلغ: <b>${r.hours * t.price} ريال</b> تدفعه للمعلم مباشرة بالطريقة اللي تتفقون عليها.</div>
+    <p class="muted small">🛡️ نصيحة: لا تدفع كامل المبلغ قبل الحصة الأولى، وبلّغنا عن أي معلم يطلب يحل واجباتك أو اختباراتك عنك.</p>`,
+    async () => { const { data: wa, error } = await sb.rpc('tutor_contact', { req: r.id }); if (error || !wa) throw new Error(error && error.message === 'demo' ? 'في النسخة التجريبية ما فيه رقم حقيقي 🙂' : 'ما قدرنا نجيب رقم المعلم، جرّب بعد شوي'); window.open('https://wa.me/' + encodeURIComponent(String(wa).replace(/\D/g, '')), '_blank', 'noopener'); return true; }, 'افتح الواتساب 💬');
+  if (b.dataset.ta === 'apply') openDlg('سجّل كمعلم في طارش', `
+    <p class="muted">نراجع طلبك ونتحقق من مؤهلك قبل ما يظهر اسمك للطلاب.</p>
+    <label>اسمك</label><input type="text" name="name" required maxlength="60">
+    <label>المواد اللي تدرّسها</label><input type="text" name="subjects" required maxlength="200" placeholder="مثلاً: إحصاء، رياضيات 1، محاسبة">
+    <label>مؤهلك</label><input type="text" name="background" required maxlength="120" placeholder="مثلاً: ماجستير إحصاء، معيد سابق">
+    <div class="row2"><div><label>سعر الساعة (ريال)</label><input type="number" name="price" min="30" max="1000" required></div>
+      <div><label>نوع الحصص</label><select name="modes"><option value="online">أونلاين</option><option value="inperson">حضوري</option><option value="both">الاثنين</option></select></div></div>
+    <div class="check"><input type="checkbox" name="ok" id="tApOk" required><label for="tApOk" style="margin:0;font-weight:400">أتعهد إني أشرح وأراجع مع الطالب، وما أحل عنه واجبات أو اختبارات.</label></div>`, async d => {
+    must(await sb.from('tutor_applications').insert({ student_id: ST.id, name: d.name.trim(), subjects: d.subjects.trim(), background: d.background.trim(), price: Number(d.price), modes: d.modes }));
+    flash('وصلنا طلبك 🙌 نراجعه ونرد عليك على إيميلك');
+  }, 'أرسل');
+});
+
+/* ================= 🎨 لون الصفحة ================= */
+const THEMES = [['purple', 'بنفسجي', '#1B1745', '#2B2564', '#7C6BF2'], ['night', 'ليلي', '#0B0B10', '#1D1D26', '#7C6BF2'], ['ocean', 'أزرق', '#0D1A33', '#172C56', '#3D8BFD'],
+  ['green', 'أخضر', '#0C2321', '#153A36', '#1FA595'], ['rose', 'وردي', '#2A1022', '#421935', '#E5486F'], ['coffee', 'قهوة', '#21170F', '#36281B', '#C8823A'], ['light', 'فاتح', '#F4F2FC', '#FFFFFF', '#6A5AE0']];
+const ACCS = ['#7C6BF2', '#3D8BFD', '#1FA595', '#E5486F', '#EF9F27', '#C8823A', '#8A4FB8'];
+function applyTheme(th){
+  th = th || {}; const r = document.documentElement;
+  if (th.t && th.t !== 'purple') r.dataset.theme = th.t; else delete r.dataset.theme;
+  if (th.acc) r.style.setProperty('--acc', th.acc); else r.style.removeProperty('--acc');
+  const T = THEMES.find(x => x[0] === (th.t || 'purple')) || THEMES[0];
+  let m = document.querySelector('meta[name=theme-color]'); if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); } m.content = T[2];
+  try { localStorage.setItem('tarish-theme', JSON.stringify(th)); } catch {}
+}
+try { applyTheme(JSON.parse(localStorage.getItem('tarish-theme') || 'null')); } catch {}
+function themePicker(){
+  const th = TOOLS.theme || {}, cur = th.t || 'purple';
+  return `<div class="themes">${THEMES.map(([k, l, pg, card, acc]) => `<button type="button" class="th ${cur === k ? 'on' : ''}" data-theme="${k}" aria-pressed="${cur === k}">
+      <i style="background:${pg}"><b style="background:${card}"></b><b style="background:${th.acc || acc}"></b></i>${l}</button>`).join('')}</div>
+    <label style="margin-top:16px">لون الأزرار والتمييز</label>
+    <div class="accs"><button type="button" class="acc ${!th.acc ? 'on' : ''}" data-acc="" title="حسب الثيم" aria-label="حسب الثيم" style="background:conic-gradient(#7C6BF2,#3D8BFD,#1FA595,#E5486F,#7C6BF2)"></button>
+      ${ACCS.map(c => `<button type="button" class="acc ${th.acc === c ? 'on' : ''}" data-acc="${c}" style="background:${c}" aria-label="لون ${c}"></button>`).join('')}
+      <label class="small muted" style="display:flex;align-items:center;gap:6px;margin:0;font-weight:400">أو اختر أي لون <input type="color" data-acc-custom value="${th.acc || '#7C6BF2'}"></label></div>`;
+}
+function setTheme(patch){
+  TOOLS.theme = Object.assign({}, TOOLS.theme || {}, patch); applyTheme(TOOLS.theme); saveTools();
+  const c = $('themeCard'); if (c) c.innerHTML = '<h2>🎨 لون الصفحة</h2>' + themePicker();
+  if (!$('tab-home').classList.contains('hide')) renderHome();
+}
+$('tab-acc').addEventListener('click', e => {
+  const t = e.target.closest('[data-theme]'); if (t) return setTheme({ t: t.dataset.theme });
+  const a = e.target.closest('[data-acc]'); if (a) return setTheme({ acc: a.dataset.acc || null });
+});
+$('tab-acc').addEventListener('change', e => { if (e.target.hasAttribute('data-acc-custom')) setTheme({ acc: e.target.value }); });
+$('themeBtn').onclick = () => { goTab('acc'); setTimeout(() => { const c = $('themeCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100); };
+
+/* ================= التحميل والتوجيه ================= */
+/* ================= يومي (الرئيسية) ================= */
+const CCOLORS = ['#7C6BF2','#FF7A6B','#2EC4B6','#F5A524','#EF476F','#4CB8F0','#6BBF3B','#B565D9'];
+const courseColor = id => { const i = COURSES.findIndex(c => c.id === id); return i < 0 ? '#C9C4EE' : CCOLORS[i % CCOLORS.length]; };
+function untilText(d){
+  const ms = d - new Date(); if (ms <= 0) return 'فات موعده';
+  const h = Math.floor(ms / 3600000), days = Math.floor(h / 24), hh = h % 24;
+  if (days >= 2) return `${days} أيام${hh ? ' و' + hh + ' ساعة' : ''}`;
+  if (days === 1) return `يوم${hh ? ' و' + hh + ' ساعة' : ''}`;
+  if (h >= 1) return `${h} ساعة`;
+  return `${Math.max(1, Math.round(ms / 60000))} دقيقة`;
+}
+function renderHello(){
+  $('avatarBtn').textContent = (ST.name || 'ط').trim().charAt(0);
+  $('avatarBtn').classList.remove('hide'); $('themeBtn').classList.remove('hide');
+}
+const FACE = '<svg width="32" height="32" viewBox="0 0 74 74" aria-hidden="true"><circle cx="27" cy="33" r="6" fill="#fff"/><circle cx="47" cy="33" r="6" fill="#fff"/><circle cx="28" cy="34" r="3" fill="#1B1745"/><circle cx="48" cy="34" r="3" fill="#1B1745"/><path d="M28 46 Q37 53 46 46" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="14" r="7" fill="#EF9F27"/></svg>';
+const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+function dayState(){
+  const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+  const today = SCHED.filter(s => s.day === now.getDay()).sort((a, b) => a.start_time.localeCompare(b.start_time));
+  const pending = TASKS.filter(t => t.status !== 'done');
+  const late = pending.filter(t => t.due_at && new Date(t.due_at) < now);
+  const upcoming = pending.filter(t => t.due_at && new Date(t.due_at) >= now);
+  const nowLec = today.find(s => mins(s.start_time) <= nowMin && nowMin < mins(s.end_time || s.start_time) + (s.end_time ? 0 : 50));
+  const nextLec = today.find(s => mins(s.start_time) > nowMin);
+  const weekAll = TASKS.filter(t => t.due_at && Math.abs(new Date(t.due_at) - now) <= 7 * 86400000);
+  const weekDone = weekAll.filter(t => t.status === 'done').length;
+  return { now, today, pending, late, upcoming, next: upcoming[0], nowLec, nextLec, weekAll, weekDone, pct: weekAll.length ? Math.round(weekDone / weekAll.length * 100) : 0 };
+}
+function tarishOpener(S){
+  if (!COURSES.length) return { text: 'حيّاك! 🎉 أرسل لي صورة جدولك من نظام الجامعة، وأنا أرتّب لك كل شي 📸', acts: [['صوّر جدولي', 'importSched']] };
+  if (S.late.length) { const t = S.late[0]; return { text: `"${t.title}" فات موعده 😬 تبي أختبرك عليه بسرعة، ولا سلّمته وأعلّمه خلّصته؟`, acts: [['اختبرني عليه', 'quiz:' + t.id], ['سلّمته ✓', 'done:' + t.id]] }; }
+  if (S.next && new Date(S.next.due_at) - S.now < 48 * 3600000) { const t = S.next; return { text: `"${t.title}" بعد ${untilText(new Date(t.due_at))} ⏳ شد حيلك، أنا معك 💪`, acts: [['خلّصته ✓', 'done:' + t.id], ['ساعدني فيه', 'help:' + t.id]] }; }
+  if (S.nextLec) return { text: `محاضرتك الجاية ${courseName(S.nextLec.course_id) || 'محاضرة'} الساعة ${fmtTime(S.nextLec.start_time)} 📚 تبي ألخّص لك آخر ملف فيها قبل تدخل؟`, acts: [['لخّص لي', 'sum:' + S.nextLec.course_id]] };
+  if (!S.pending.length) return { text: 'ما عليك ولا شي 😎 يومك رايق. تبي نراجع شوي؟', acts: [['اختبرني', 'quiz:']] };
+  return { text: `يومك رايق 😎 أقرب شي عندك "${S.pending[0].title}"`, acts: [] };
+}
+function bigCount(d){
+  const h = Math.max(0, (d - new Date()) / 3600000);
+  const [n, u] = h < 1 ? [Math.max(1, Math.round(h * 60)), 'دقيقة'] : h < 48 ? [Math.round(h), 'ساعة'] : [Math.round(h / 24), 'يوم'];
+  return `<div class="bg">${n}</div><div class="lb">${u} باقية</div>`;
+}
+function renderHome(){
+  const S = dayState(), hr = S.now.getHours(), first = ST.name ? ST.name.split(' ')[0] : '';
+  const greet = hr >= 4 && hr < 12 ? 'صباح الخير' : hr >= 12 && hr < 17 ? 'هلا والله' : 'مساء الخير';
+  const op = tarishOpener(S), nc = S.next ? courseColor(S.next.course_id) : '#FF7A6B';
+  const lec = S.nowLec || S.nextLec;
+  const after = lec ? S.today.find(s => mins(s.start_time) > mins(lec.start_time)) : null;
+  $('tab-home').innerHTML = `
+    <div class="greet"><div><div class="d">${S.now.toLocaleDateString('ar-SA-u-ca-gregory', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+      <h1>${greet} يا ${esc(first)}</h1></div><button class="btn btn-brand talkbtn" type="button" data-goto="chat">💬 تحدث مع طارش</button></div>
+    <button class="tsay" type="button" data-goto="chat"><span class="face">${FACE}</span><span class="tx">${esc(op.text)}<small>اضغط عشان ترد على طارش</small></span></button>
+    <div class="bento">
+      ${S.next ? `<button class="tile wide t-hot" type="button" data-goto="tasks" style="background:${nc}">
+        <div><div class="lb">أقرب موعد${S.next.course_id ? ' · ' + esc(courseName(S.next.course_id)) : ''}</div>
+          <div style="font-size:19px;font-weight:700;margin-top:2px">${esc(S.next.title)}</div>
+          <div class="lb" style="font-weight:400">${fmtDate(new Date(S.next.due_at))}</div></div>
+        <div style="text-align:center;flex:none">${bigCount(new Date(S.next.due_at))}</div>
+      </button>` : `<div class="tile wide t-list"><b>ما عندك مواعيد جاية 🎉</b><div class="lb" style="font-weight:400;margin-top:4px">ارفع خطة مادة وطارش يطلّع لك كل مواعيد الترم</div></div>`}
+      <button class="tile t-ring" type="button" data-goto="tasks"><div class="lb" style="text-align:right">تقدّمك</div>
+        <div class="ring" style="background:conic-gradient(#0F3B37 ${S.pct * 3.6}deg,rgba(15,59,55,.2) 0)"><i>${S.pct}%</i></div>
+        <div class="lb">${S.weekAll.length ? `${S.weekDone} من ${S.weekAll.length} هالأسبوع` : 'ما فيه مواعيد'}</div></button>
+      <button class="tile t-now" type="button" data-goto="sched"><div class="lb">${S.nowLec ? 'الحين' : lec ? 'الجاية اليوم' : 'اليوم'}</div>
+        ${lec ? `<div><div style="font-size:20px;font-weight:700;line-height:1.25">${esc(courseName(lec.course_id) || 'محاضرة')}</div>
+          <div style="font-size:14px;margin-top:4px">${fmtTime(lec.start_time)}${lec.end_time ? ' - ' + fmtTime(lec.end_time) : ''}</div>
+          ${lec.location ? `<div class="lb" style="font-weight:400">${esc(lec.location)}</div>` : ''}</div>
+          ${after ? `<div class="lb" style="background:rgba(0,0,0,.1);border-radius:99px;padding:2px 10px;align-self:flex-start">بعدها ${esc(courseName(after.course_id))} ${fmtTime(after.start_time)}</div>` : ''}`
+        : `<div style="font-size:18px;font-weight:700">${SCHED.length ? 'ما عندك محاضرات باقية اليوم 😌' : 'جدولك فاضي'}</div>`}</button>
+      ${S.upcoming.length > 1 ? `<div class="tile wide t-list"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><b>الجاية</b><a data-goto="tasks" href="#tasks" style="color:#CFC8FF;font-size:13px;text-decoration:none">الكل</a></div>
+        ${S.upcoming.slice(1, 4).map(t => `<div class="row"><span class="dot" style="background:${courseColor(t.course_id)};margin:0"></span><b>${esc(t.title)}</b><span>${untilText(new Date(t.due_at))}</span></div>`).join('')}</div>` : ''}
+      <button class="tile t-small" type="button" data-goto="notes"><span style="font-size:22px">📝</span><b>مذكرتي</b></button>
+      <button class="tile t-small" type="button" data-goto="acc"><span style="font-size:22px">📚</span><b>موادي</b></button>
+      ${(() => { const w = absRows().filter(r => r.st !== 'ok').sort((a, b) => b.used - a.used)[0];
+        return w ? `<button class="tile t-small t-warn" type="button" data-goto="tools" data-tool="abs"><span style="font-size:22px">${w.st === 'red' ? '⛔' : '⚠️'}</span><b>${w.st === 'red' ? 'حرمان في ' + esc(w.c.name) : 'غيابك في ' + esc(w.c.name) + ': باقي ' + Math.max(0, w.left)}</b></button>` : ''; })()}
+      <button class="tile t-small" type="button" data-goto="tutors"><span style="font-size:22px">👨‍🏫</span><b>مدرّس خصوصي</b></button>
+      <button class="tile t-small" type="button" data-goto="tools" data-tool="timer"><span style="font-size:22px">🔥</span><b>${streak() ? streak() + ' أيام ستريك' : 'ابدأ ستريك مذاكرة'}</b></button>
+      <button class="tile t-small" type="button" data-goto="tools" data-tool="gpa"><span style="font-size:22px">🧮</span><b>${(() => { const g = gpaCalc(); return g.cum != null ? 'معدلك ' + g.cum.toFixed(2) : 'احسب معدلك'; })()}</b></button>
+    </div>`;
+}
+
+/* ================= سوالف مع طارش ================= */
+let CHAT = [], chatInit = false;
+const isDesk = () => window.matchMedia('(min-width: 980px)').matches;
+function chatPush(m){ CHAT.push(m); renderChat(); }
+function renderChat(){
+  const box = $('tab-chat');
+  box.innerHTML = `<div class="cphead"><span class="face">${FACE}</span><div style="flex:1"><b>سوالف مع طارش</b><small>يعرف جدولك وملفاتك</small></div><button class="btn btn-gold btn-sm" type="button" data-call="1">📞 كلّم طارش</button></div><div class="chat">${CHAT.map((m, i) => `<div class="b ${m.u ? 'u' : ''} ${m.typing ? 'typing' : ''}">${esc(m.text)}${m.acts && m.acts.length ? `<div class="acts2">${m.acts.map(([l, a], k) => `<button type="button" class="${k ? 'alt' : ''}" data-ca="${esc(a)}" data-cl="${esc(l)}">${esc(l)}</button>`).join('')}</div>` : ''}</div>`).join('')}</div>
+    <div class="composer"><div class="sugg"><button type="button" class="callchip" data-call="1">📞 كلّمني صوت</button>${['وش عندي بكرة؟', 'وش عندي اليوم؟', 'اختبرني', 'صوّر جدولي', 'خطة مادة'].map(x => `<button type="button" data-cs="${x}">${x}</button>`).join('')}</div>
+      <form class="cin" id="chatForm"><button class="r" type="button" id="chatPlus" aria-label="أرسل صورة جدول أو ملف" style="background:#2B2564;color:#CFC8FF;font-size:24px">+</button>
+        <label style="flex:1;display:flex"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">رسالتك لطارش</span><input id="chatIn" type="text" placeholder="اكتب لطارش..." autocomplete="off"></label>
+        <button class="r mic2" type="button" id="chatMic" aria-label="تحدث بصوتك" title="تحدث بصوتك" style="background:#2B2564;color:#CFC8FF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+        <button class="r" type="submit" aria-label="أرسل" style="background:#534AB7"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4L9 13M20 4l-6 16-5-7-5-3z"/></svg></button></form></div>`;
+  $('chatForm').addEventListener('submit', e => { e.preventDefault(); const v = $('chatIn').value.trim(); if (v) { $('chatIn').value = ''; userSays(v); } });
+  $('chatPlus').onclick = () => importSchedule();
+  $('chatMic').onclick = startVoice;
+  const cl = box.querySelector('.chat');
+  if (isDesk()) cl.scrollTop = cl.scrollHeight; else window.scrollTo({ top: document.body.scrollHeight });
+}
+function openChat(){
+  if (!chatInit) { chatInit = true; const op = tarishOpener(dayState()); CHAT = [{ text: `هلا ${ST.name ? ST.name.split(' ')[0] : ''} 👋 ${op.text}`, acts: op.acts }]; }
+  renderChat();
+}
+function listDay(d, label){
+  const lec = SCHED.filter(s => s.day === d.getDay()).sort((a, b) => a.start_time.localeCompare(b.start_time));
+  const ds = d.toDateString();
+  const due = TASKS.filter(t => t.status !== 'done' && t.due_at && new Date(t.due_at).toDateString() === ds);
+  let out = `${label}:\n`;
+  out += lec.length ? lec.map(s => `📚 ${fmtTime(s.start_time)} ${courseName(s.course_id) || 'محاضرة'}${s.location ? ' (' + s.location + ')' : ''}`).join('\n') : '📚 ما عندك محاضرات 😌';
+  out += '\n' + (due.length ? due.map(t => `⏰ ${t.title} (${TYPES[t.type] || 'مهمة'})`).join('\n') : '⏰ ولا فيه تسليمات');
+  return out;
+}
+async function userSays(text, act){
+  chatPush({ u: true, text });
+  const t = act ? null : text.replace(/[؟?!.]/g, '').trim();
+  if (act && act.startsWith('done:')) { const task = TASKS.find(x => String(x.id) === act.slice(5)); if (task) { await sb.from('tasks').update({ status: 'done' }).eq('id', task.id); task.status = 'done'; renderTasks(); }
+    return chatPush({ text: `كفو! 🔥 علّمت "${task ? task.title : ''}" خلّصته.` }); }
+  if (act === 'importSched' || /صور جدولي|صوّر جدولي/.test(t || '')) { chatPush({ text: 'أبشر 📸 اختر صورة جدولك وأنا أقراه.' }); return importSchedule(); }
+  if (/خطة مادة/.test(t || '')) { chatPush({ text: 'ارفع خطة المادة وأطلّع لك كل مواعيد الترم 📄' }); return importTasks(); }
+  if (/بكرة/.test(t || '')) { const d = new Date(); d.setDate(d.getDate() + 1); return chatPush({ text: listDay(d, 'بكرة عندك') }); }
+  if (/اليوم/.test(t || '')) return chatPush({ text: listDay(new Date(), 'اليوم عندك') });
+  const typing = { text: 'طارش يكتب...', typing: true }; chatPush(typing);
+  try {
+    const res = await callAI({ action: 'chat', act: act || '', messages: CHAT.filter(m => !m.typing).slice(-12).map(m => ({ role: m.u ? 'user' : 'assistant', content: m.text })),
+      context: { courses: COURSES.map(c => c.name), pending: TASKS.filter(x => x.status !== 'done').slice(0, 15).map(x => ({ title: x.title, type: x.type, due: x.due_at, course: courseName(x.course_id) })) } });
+    CHAT = CHAT.filter(m => m !== typing);
+    chatPush({ text: res.reply || 'ما فهمت عليك، تقدر توضح؟', acts: (res.choices || []).map(c => [c, 'ans']) });
+  } catch (err) { CHAT = CHAT.filter(m => m !== typing); chatPush({ text: '😓 ' + (err.message || 'صار خطأ، جرّب بعد شوي') }); }
+}
+$('tab-chat').addEventListener('click', e => {
+  if (e.target.closest('[data-call]')) return startCall();
+  const s = e.target.closest('[data-cs]'); if (s) return userSays(s.dataset.cs);
+  const c = e.target.closest('[data-ca]'); if (c) { c.closest('.acts2').remove(); return userSays(c.dataset.cl, c.dataset.ca === 'ans' ? null : c.dataset.ca); }
+});
+
+/* ================= وضع المكالمة (صوت بصوت) ================= */
+let CALL = null;
+function startCall(){
+  if (CALL) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR && !window.TARISH_DEMO) return chatPush({ text: 'متصفحك ما يدعم المكالمة الصوتية 🎙️ جرّب Chrome على الكمبيوتر أو الأندرويد، أو Safari على الآيفون.' });
+  CALL = { msgs: [], t0: Date.now(), muted: false, demo: !SR, rec: null, timer: null, ended: false };
+  $('call').classList.remove('hide'); $('cCap').innerHTML = ''; $('cNote').textContent = '';
+  CALL.timer = setInterval(() => { const s = Math.floor((Date.now() - CALL.t0) / 1000); $('cTime').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);
+  const first = ST.name ? ST.name.split(' ')[0] : '';
+  callSpeak(`هلا ${first}! أنا معك. وش تبي نذاكر اليوم؟`);
+}
+function callState(st, label){ $('cFace').className = 'cface ' + st; $('cState').textContent = label; }
+function callCap(who, text){
+  const cap = $('cCap'); cap.insertAdjacentHTML('beforeend', `<div class="${who}">${esc(text)}</div>`);
+  while (cap.children.length > 3) cap.firstElementChild.remove();
+}
+function callSpeak(text){
+  if (!CALL || CALL.ended) return;
+  CALL.msgs.push({ role: 'assistant', content: text }); callCap('t', text); callState('talk', 'يتكلم...');
+  let fired = false;
+  const done = () => { if (fired) return; fired = true; if (CALL && !CALL.ended) callListen(); };
+  try {
+    if (!window.speechSynthesis) throw 0;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, ''));
+    u.lang = 'ar-SA'; u.rate = 1.05;
+    const v = speechSynthesis.getVoices().find(x => /^ar/i.test(x.lang)); if (v) u.voice = v;
+    u.onend = done; u.onerror = () => setTimeout(done, 400);
+    speechSynthesis.speak(u);
+    setTimeout(() => { if (CALL && !CALL.ended && $('cFace').classList.contains('talk') && !speechSynthesis.speaking) done(); }, 2500);
+  } catch { setTimeout(done, Math.min(6000, 1200 + text.length * 45)); }
+}
+const DEMO_LINES = ['اختبرني في الإحصاء', '4', '4', 'شكراً'];
+function callListen(){
+  if (!CALL || CALL.ended) return;
+  if (CALL.muted) return callState('mute', 'المايك مكتوم 🔇');
+  callState('listen', 'يسمعك...');
+  if (CALL.demo) {
+    const i = CALL.msgs.filter(m => m.role === 'user').length;
+    if (i >= DEMO_LINES.length) return callState('listen', 'يسمعك...');
+    $('cNote').textContent = 'وضع العرض: المايك ما يشتغل هنا، فطارش يمثّل كلامك 🎭';
+    return setTimeout(() => callHeard(DEMO_LINES[i]), 2200);
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const rec = new SR(); CALL.rec = rec; rec.lang = 'ar-SA'; rec.interimResults = false;
+  let got = '';
+  rec.onresult = e => { got = Array.from(e.results).map(r => r[0].transcript).join(' '); };
+  rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { if (window.TARISH_DEMO) CALL.demo = true; else { endCall(); chatPush({ text: 'أحتاج إذن المايك عشان أسمعك 🎙️ اسمح له من إعدادات المتصفح وجرّب مرة ثانية.' }); } } };
+  rec.onend = () => { if (!CALL || CALL.ended) return; if (got.trim()) callHeard(got.trim()); else callListen(); };
+  try { rec.start(); } catch { if (window.TARISH_DEMO) { CALL.demo = true; callListen(); } else { endCall(); chatPush({ text: 'ما قدرت أشغّل المايك 😓 جرّب مرة ثانية.' }); } }
+}
+async function callHeard(text){
+  if (!CALL || CALL.ended) return;
+  CALL.msgs.push({ role: 'user', content: text }); callCap('u', text); callState('think', 'يفكر...');
+  try {
+    const res = await callAI({ action: 'chat', voice: true, messages: CALL.msgs.slice(-12),
+      context: { courses: COURSES.map(c => c.name), pending: TASKS.filter(x => x.status !== 'done').slice(0, 10).map(x => ({ title: x.title, due: x.due_at })) } });
+    let reply = (res.reply || '').replace(/\n+/g, '، ');
+    if (res.choices && res.choices.length) reply += ' الخيارات: ' + res.choices.join('، ');
+    callSpeak(reply || 'ما سمعتك زين، تعيد؟');
+  } catch (err) { callSpeak('صار عندي خطأ بسيط، تعيد كلامك؟'); }
+}
+function endCall(){
+  if (!CALL) return;
+  CALL.ended = true; clearInterval(CALL.timer);
+  try { CALL.rec && CALL.rec.abort(); } catch {}
+  try { window.speechSynthesis && speechSynthesis.cancel(); } catch {}
+  const dur = $('cTime').textContent, n = CALL.msgs.length;
+  $('call').classList.add('hide'); CALL = null;
+  if (n > 1) chatPush({ text: `📞 انتهت المكالمة (${dur}). تبي ألخّص لك اللي ذاكرناه؟`, acts: [['لخّص المكالمة', 'sum:call']] });
+}
+$('cEnd').onclick = endCall;
+$('cMute').onclick = () => { if (!CALL) return; CALL.muted = !CALL.muted; $('cMute').classList.toggle('off', CALL.muted); $('cMute').textContent = CALL.muted ? '🔇' : '🎙️'; if (!CALL.muted) callListen(); else { try { CALL.rec && CALL.rec.abort(); } catch {} callState('mute', 'المايك مكتوم 🔇'); } };
+
+let REC = null;
+function startVoice(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const mic = $('chatMic');
+  if (!SR) return chatPush({ text: 'المايك ما يشتغل في هالمتصفح 😅 جرّب كروم أو سفاري، أو اكتب لي.' });
+  if (REC) { REC.stop(); return; }
+  REC = new SR(); REC.lang = 'ar-SA'; REC.interimResults = true; REC.maxAlternatives = 1;
+  let finalText = '';
+  mic.classList.add('rec'); $('chatIn').placeholder = 'أسمعك... 🎙️';
+  REC.onresult = e => { let t = ''; for (const r of e.results) t += r[0].transcript; $('chatIn').value = t; if (e.results[e.results.length - 1].isFinal) finalText = t; };
+  REC.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') chatPush({ text: 'أحتاج إذن المايك 🎙️ اسمح له من إعدادات المتصفح وجرّب مرة ثانية.' }); };
+  REC.onend = () => { mic.classList.remove('rec'); REC = null; const ci = $('chatIn'); if (!ci) return; ci.placeholder = 'اكتب لطارش...'; const v = (finalText || ci.value).trim(); if (v) { ci.value = ''; userSays(v); } };
+  try { REC.start(); } catch { mic.classList.remove('rec'); REC = null; }
+}
+function goTab(k){
+  $('dashView').classList.toggle('chatmode', k === 'chat');
+  ['home','chat','tasks','sched','lib','tools','tutors','notes','acc'].forEach(x => $('tab-' + x).classList.toggle('hide', x !== k));
+  document.querySelectorAll('.bn [data-goto]').forEach(b => b.classList.toggle('on', b.dataset.goto === k));
+  $('chatBar').classList.toggle('hide', k !== 'home');
+  if (k === 'home') renderHome();
+  if (k === 'tools') renderTools();
+  if (k === 'tutors') renderTutors();
+  if (k === 'chat') openChat(); else window.scrollTo({ top: 0, behavior: 'smooth' });
+  $('flash').innerHTML = '';
+}
+document.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (g) { if (g.tagName === 'A') e.preventDefault(); if (g.dataset.tool) tool = g.dataset.tool; goTab(g.dataset.goto); } });
+function renderAll(){ renderHello(); renderHome(); renderTasks(); renderSched(); renderLib(); renderTools(); renderTutors(); renderNotes(); renderAcc(); }
 async function loadAll(){
-  const [c, t, s, f, n, m] = await Promise.all([
+  const [c, t, s, f, n, m, tl, tu, trq] = await Promise.all([
     sb.from('courses').select('*'),
     sb.from('tasks').select('*'),
     sb.from('schedule').select('*'),
     sb.from('files').select('*').order('created_at', { ascending: false }),
     sb.from('notes').select('*').order('updated_at', { ascending: false }),
-    sb.from('summaries').select('*')
+    sb.from('summaries').select('*'),
+    sb.from('student_tools').select('*'),
+    sb.from('tutors').select('*'),
+    sb.from('tutor_requests').select('*').order('created_at', { ascending: false })
   ]);
   COURSES = (c.data || []).sort((a, b) => String(a.name).localeCompare(String(b.name), 'ar'));
   TASKS = t.data || []; sortTasks();
   SCHED = s.data || []; FILES = f.data || []; NOTES = n.data || [];
   SUMS = (m.data || []).sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+  if (TOOLS.theme) applyTheme(TOOLS.theme);
+  TUTORS = tu.data || []; TREQ = trq.data || [];
+  const tr = (tl.data || [])[0]; toolsRowExists = !!tr; TOOLS = toolsDefaults(tr && tr.data);
   renderAll();
 }
-document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
-  ['tasks','sched','lib','notes','acc'].forEach(k => $('tab-' + k).classList.toggle('hide', k !== b.dataset.tab));
-  $('flash').innerHTML = '';
-}));
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => goTab(b.dataset.tab)));
 
 async function route(){
   show('loading');
