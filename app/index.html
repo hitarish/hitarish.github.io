@@ -291,6 +291,11 @@ input[type=number]{padding:9px 11px;border:1.5px solid var(--line);border-radius
 .vb{background:#1F4F4A;color:#9EF0E6;border-radius:99px;padding:0 8px;font-size:12px;font-weight:700}
 .tprice{flex:none;text-align:center;background:var(--soft);border-radius:14px;padding:8px 10px}.tprice b{display:block;font-size:20px}.tprice small{font-size:11px;color:var(--muted)}
 dialog .tprice{background:var(--soft)}
+
+.cb.ptt{width:auto;min-width:190px;padding:0 24px;border-radius:34px;font-size:18px;font-weight:700;background:#2EC4B6;color:#0F3B37;font-family:inherit}
+.cb.ptt.rec{background:#EF9F27;color:#1B1745;animation:ring 1.4s infinite}
+.cface.idle{animation:bob 1.6s infinite alternate}
+#cNote{min-height:22px;color:#CFC8FF;max-width:560px}
 .dsk,.cphead{display:none!important}
 #dashView.chatmode>main{display:none}
 @media (min-width:980px){
@@ -468,7 +473,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const note = (el, text, ok) => { $(el).innerHTML = `<div class="msg ${ok?'ok':'err'}">${esc(text)}</div>`; };
 function flash(text, ok = true){ note('flash', text, ok); clearTimeout(flash.t); flash.t = setTimeout(() => $('flash').innerHTML = '', 3500); }
 
-const TYPES = {homework:'واجب', exam:'اختبار', quiz:'كويز', report:'تقرير', project:'مشروع', presentation:'عرض'};
+const TYPES = {homework:'واجب', exam:'اختبار', quiz:'كويز', report:'تقرير', project:'مشروع', presentation:'عرض', other:'مهمة'};
 const COLORS = {homework:'#534AB7', exam:'#C8344B', quiz:'#EF9F27', report:'#1F8A5B', project:'#2F7BC8', presentation:'#8A4FB8'};
 const PLANS = {trial:'تجربة مجانية', monthly:'اشتراك شهري', term:'اشتراك ترم', free:'مجاني'};
 const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
@@ -1500,6 +1505,50 @@ function listDay(d, label){
   out += '\n' + (due.length ? due.map(t => `⏰ ${t.title} (${TYPES[t.type] || 'مهمة'})`).join('\n') : '⏰ ولا فيه تسليمات');
   return out;
 }
+/* معلومات يعرفها طارش عن الطالب عشان يسولف معه صح */
+function chatContext(){
+  const now = new Date(), tmr = new Date(); tmr.setDate(tmr.getDate() + 1);
+  const t5 = x => String(x || '').slice(0, 5);
+  const day = d => SCHED.filter(s => s.day === d.getDay()).sort((a, b) => a.start_time.localeCompare(b.start_time))
+    .map(s => `${courseName(s.course_id) || 'محاضرة'} ${t5(s.start_time)}${s.end_time ? '-' + t5(s.end_time) : ''}${s.location ? ' (' + s.location + ')' : ''}`);
+  const when = iso => { try { return new Date(iso).toLocaleString('ar-SA-u-ca-gregory-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Riyadh' }); } catch { return iso; } };
+  let gpa = null; try { const g = gpaCalc(); gpa = g.cum != null ? g.cum.toFixed(2) + ' من ' + g.s : null; } catch {}
+  let st = 0; try { st = streak(); } catch {}
+  return {
+    name: ST.name || '', university: ST.university || '', major: ST.major || '',
+    now: when(now.toISOString()), today_iso: ymdL(now),
+    today_classes: day(now), tomorrow_classes: day(tmr),
+    courses: COURSES.map(c => c.name),
+    upcoming: TASKS.filter(x => x.status !== 'done').slice(0, 15).map(x => ({ title: x.title, type: TYPES[x.type] || x.type, due: x.due_at ? when(x.due_at) : 'بدون موعد', course: courseName(x.course_id) || '' })),
+    recent_notes: NOTES.slice(0, 5).map(n => n.title).filter(Boolean),
+    study_streak_days: st, gpa
+  };
+}
+/* طارش ينفّذ اللي طلبه الطالب: يسجل مهمة أو ملاحظة */
+async function runChatActions(acts){
+  const done = [], failed = [];
+  for (const a of (Array.isArray(acts) ? acts : []).slice(0, 3)) {
+    const title = String(a.title || '').trim().slice(0, 140);
+    if (!title) continue;
+    const c = a.course ? COURSES.find(x => norm(x.name).includes(norm(a.course)) || norm(a.course).includes(norm(x.name))) : null;
+    try {
+      if (a.type === 'add_task') {
+        const d = String(a.due || '');
+        const due = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(d) ? new Date(d + ':00+03:00') : /^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(d + 'T09:00:00+03:00') : null;
+        const row = { student_id: ST.id, title, type: TYPES[a.task_type] ? a.task_type : 'other', course_id: c ? c.id : null, due_at: due && !isNaN(due) ? due.toISOString() : null, status: 'pending' };
+        let r = await sb.from('tasks').insert(row).select().single();
+        if (r.error && row.type === 'other') r = await sb.from('tasks').insert({ ...row, type: 'homework' }).select().single();
+        TASKS.push(must(r)); done.push('⏰ ' + title + (row.due_at ? ' · ' + fmtDate(new Date(row.due_at)) : ''));
+      } else if (a.type === 'add_note') {
+        NOTES.unshift(must(await sb.from('notes').insert({ student_id: ST.id, title, content: String(a.content || title).slice(0, 8000), course_id: c ? c.id : null, updated_at: new Date().toISOString() }).select().single()));
+        done.push('📝 ' + title);
+      }
+    } catch (e) { failed.push(title); }
+  }
+  if (done.length) { sortTasks(); renderTasks(); renderNotes(); renderAcc(); }
+  return { done, failed };
+}
+const actionsNote = r => (r.done.length ? '\n\n✅ انحفظ:\n' + r.done.join('\n') : '') + (r.failed.length ? '\n\n⚠️ ما قدرت أحفظ: ' + r.failed.join('، ') + '. ضيفها من واجباتي.' : '');
 async function userSays(text, act){
   chatPush({ u: true, text });
   const t = act ? null : text.replace(/[؟?!.]/g, '').trim();
@@ -1507,14 +1556,14 @@ async function userSays(text, act){
     return chatPush({ text: `كفو! 🔥 علّمت "${task ? task.title : ''}" خلّصته.` }); }
   if (act === 'importSched' || /صور جدولي|صوّر جدولي/.test(t || '')) { chatPush({ text: 'أبشر 📸 اختر صورة جدولك وأنا أقراه.' }); return importSchedule(); }
   if (/خطة مادة/.test(t || '')) { chatPush({ text: 'ارفع خطة المادة وأطلّع لك كل مواعيد الترم 📄' }); return importTasks(); }
-  if (/بكرة/.test(t || '')) { const d = new Date(); d.setDate(d.getDate() + 1); return chatPush({ text: listDay(d, 'بكرة عندك') }); }
-  if (/اليوم/.test(t || '')) return chatPush({ text: listDay(new Date(), 'اليوم عندك') });
+  if (/^(وش|ايش|شو)? ?عندي (بكرة|بكره)$/.test(t || '')) { const d = new Date(); d.setDate(d.getDate() + 1); return chatPush({ text: listDay(d, 'بكرة عندك'), acts: [['رتب لي يومي بكرة', 'ans'], ['وش أذاكر الحين؟', 'ans']] }); }
+  if (/^(وش|ايش|شو)? ?عندي اليوم$/.test(t || '')) return chatPush({ text: listDay(new Date(), 'اليوم عندك'), acts: [['رتب لي يومي', 'ans'], ['وش أذاكر الحين؟', 'ans']] });
   const typing = { text: 'طارش يكتب...', typing: true }; chatPush(typing);
   try {
-    const res = await callAI({ action: 'chat', act: act || '', messages: CHAT.filter(m => !m.typing).slice(-12).map(m => ({ role: m.u ? 'user' : 'assistant', content: m.text })),
-      context: { courses: COURSES.map(c => c.name), pending: TASKS.filter(x => x.status !== 'done').slice(0, 15).map(x => ({ title: x.title, type: x.type, due: x.due_at, course: courseName(x.course_id) })) } });
+    const res = await callAI({ action: 'chat', act: act || '', messages: CHAT.filter(m => !m.typing).slice(-20).map(m => ({ role: m.u ? 'user' : 'assistant', content: m.text })), context: chatContext() });
+    const ar = await runChatActions(res.actions);
     CHAT = CHAT.filter(m => m !== typing);
-    chatPush({ text: res.reply || 'ما فهمت عليك، تقدر توضح؟', acts: (res.choices || []).map(c => [c, 'ans']) });
+    chatPush({ text: (res.reply || 'ما فهمت عليك، تقدر توضح؟') + actionsNote(ar), acts: (res.choices || []).map(c => [c, 'ans']) });
   } catch (err) { CHAT = CHAT.filter(m => m !== typing); chatPush({ text: '😓 ' + (err.message || 'صار خطأ، جرّب بعد شوي') }); }
 }
 $('tab-chat').addEventListener('click', e => {
@@ -1529,22 +1578,45 @@ function startCall(){
   if (CALL) return;
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR && !window.TARISH_DEMO) return chatPush({ text: 'متصفحك ما يدعم المكالمة الصوتية 🎙️ جرّب Chrome على الكمبيوتر أو الأندرويد، أو Safari على الآيفون.' });
-  CALL = { msgs: [], t0: Date.now(), muted: false, demo: !SR, rec: null, timer: null, ended: false };
+  CALL = { msgs: [], t0: Date.now(), muted: false, demo: !SR, rec: null, timer: null, ended: false, ptt: !!SR && NEEDS_PTT, misses: 0, watch: null };
+  const mb = $('cMute'); mb.classList.remove('ptt', 'rec', 'off'); mb.textContent = '🎙️';
   $('call').classList.remove('hide'); $('cCap').innerHTML = ''; $('cNote').textContent = '';
   CALL.timer = setInterval(() => { const s = Math.floor((Date.now() - CALL.t0) / 1000); $('cTime').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);
+  // نفتح الصوت من ضغطة المستخدم نفسها (الآيفون يحتاجها عشان يشغّل صوت طارش بعدين)
+  try { CALL.ctx = new (window.AudioContext || window.webkitAudioContext)(); CALL.ctx.resume(); const b = CALL.ctx.createBuffer(1, 1, 22050), src = CALL.ctx.createBufferSource(); src.buffer = b; src.connect(CALL.ctx.destination); src.start(0); } catch {}
   const first = ST.name ? ST.name.split(' ')[0] : '';
-  callSpeak(`هلا ${first}! أنا معك. وش تبي نذاكر اليوم؟`);
+  const hi = `هلا والله ${first}! كيف الحال؟ وش ودّك نسوي اليوم، نذاكر شي ولا نرتب يومك؟`;
+  callState('think', 'يتصل...');
+  if (window.TARISH_DEMO) return callSpeak(hi);
+  callAI({ action: 'tts', text: hi }).then(r => callSpeak(hi, r.audio)).catch(() => { if (CALL) CALL.noTTS = true; callSpeak(hi); });
 }
 function callState(st, label){ $('cFace').className = 'cface ' + st; $('cState').textContent = label; }
 function callCap(who, text){
   const cap = $('cCap'); cap.insertAdjacentHTML('beforeend', `<div class="${who}">${esc(text)}</div>`);
   while (cap.children.length > 3) cap.firstElementChild.remove();
 }
-function callSpeak(text){
+function playAudio(b64, done){
+  try {
+    const bin = atob(b64), buf = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    const ctx = CALL.ctx; if (!ctx) throw 0;
+    ctx.resume();
+    ctx.decodeAudioData(buf.buffer, ab => {
+      if (!CALL || CALL.ended) return;
+      const src = ctx.createBufferSource(); src.buffer = ab; src.connect(ctx.destination);
+      src.onended = done; CALL.src = src; src.start(0);
+      setTimeout(done, ab.duration * 1000 + 1500);   // احتياط
+    }, () => done('fallback'));
+  } catch { done('fallback'); }
+}
+function callSpeak(text, audio){
   if (!CALL || CALL.ended) return;
   CALL.msgs.push({ role: 'assistant', content: text }); callCap('t', text); callState('talk', 'يتكلم...');
   let fired = false;
   const done = () => { if (fired) return; fired = true; if (CALL && !CALL.ended) callListen(); };
+  if (audio && !CALL.noTTS) return playAudio(audio, x => { if (x === 'fallback') { CALL.noTTS = true; browserSpeak(text, done); } else done(); });
+  browserSpeak(text, done);
+}
+function browserSpeak(text, done){
   try {
     if (!window.speechSynthesis) throw 0;
     speechSynthesis.cancel();
@@ -1557,46 +1629,98 @@ function callSpeak(text){
   } catch { setTimeout(done, Math.min(6000, 1200 + text.length * 45)); }
 }
 const DEMO_LINES = ['اختبرني في الإحصاء', '4', '4', 'شكراً'];
+// الآيفون وسفاري ما يسمحون يشتغل المايك تلقائياً بعد ما يتكلم طارش، فنستخدم "اضغط وتكلم"
+const UA = navigator.userAgent;
+const NEEDS_PTT = /iPad|iPhone|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || (/safari/i.test(UA) && !/chrome|chromium|crios|android|fxios|edg/i.test(UA));
+function pttBtn(mode){
+  const b = $('cMute'); b.classList.add('ptt'); b.classList.toggle('rec', mode === 'rec'); b.classList.remove('off');
+  b.textContent = mode === 'rec' ? '⏹ خلصت' : '🎙️ اضغط وتكلم';
+  b.setAttribute('aria-label', mode === 'rec' ? 'خلصت كلامي' : 'اضغط وتكلم');
+}
 function callListen(){
   if (!CALL || CALL.ended) return;
-  if (CALL.muted) return callState('mute', 'المايك مكتوم 🔇');
-  callState('listen', 'يسمعك...');
   if (CALL.demo) {
+    callState('listen', 'يسمعك...');
     const i = CALL.msgs.filter(m => m.role === 'user').length;
-    if (i >= DEMO_LINES.length) return callState('listen', 'يسمعك...');
+    if (i >= DEMO_LINES.length) return;
     $('cNote').textContent = 'وضع العرض: المايك ما يشتغل هنا، فطارش يمثّل كلامك 🎭';
     return setTimeout(() => callHeard(DEMO_LINES[i]), 2200);
   }
+  if (CALL.ptt) { callState('idle', 'دورك 👇 اضغط المايك وتكلم'); pttBtn('idle'); return; }
+  if (CALL.muted) return callState('mute', 'المايك مكتوم 🔇');
+  startRec();
+}
+function startRec(){
+  if (!CALL || CALL.ended) return;
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const rec = new SR(); CALL.rec = rec; rec.lang = 'ar-SA'; rec.interimResults = false;
-  let got = '';
-  rec.onresult = e => { got = Array.from(e.results).map(r => r[0].transcript).join(' '); };
-  rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { if (window.TARISH_DEMO) CALL.demo = true; else { endCall(); chatPush({ text: 'أحتاج إذن المايك عشان أسمعك 🎙️ اسمح له من إعدادات المتصفح وجرّب مرة ثانية.' }); } } };
-  rec.onend = () => { if (!CALL || CALL.ended) return; if (got.trim()) callHeard(got.trim()); else callListen(); };
-  try { rec.start(); } catch { if (window.TARISH_DEMO) { CALL.demo = true; callListen(); } else { endCall(); chatPush({ text: 'ما قدرت أشغّل المايك 😓 جرّب مرة ثانية.' }); } }
+  try { window.speechSynthesis && speechSynthesis.cancel(); } catch {}
+  try { CALL.src && CALL.src.stop(); } catch {}
+  const rec = new SR(); CALL.rec = rec; rec.lang = 'ar-SA'; rec.interimResults = true; rec.continuous = !!CALL.ptt;
+  let got = '', heardAny = false;
+  callState('listen', CALL.ptt ? 'أسمعك... اضغط "خلصت" لما تنتهي' : 'يسمعك...');
+  if (CALL.ptt) pttBtn('rec');
+  $('cNote').textContent = '';
+  rec.onresult = e => {
+    heardAny = true;
+    got = Array.from(e.results).map(r => r[0].transcript).join(' ');
+    $('cNote').textContent = '🗣️ ' + got;
+  };
+  rec.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+      if (window.TARISH_DEMO) { CALL.demo = true; return; }
+      endCall(); chatPush({ text: 'أحتاج إذن المايك عشان أسمعك 🎙️ اسمح له من إعدادات المتصفح (في الآيفون: الإعدادات ← Safari ← المايكروفون) وجرّب مرة ثانية.' });
+    }
+  };
+  rec.onend = () => {
+    if (!CALL || CALL.ended || CALL.rec !== rec) return;
+    CALL.rec = null; clearTimeout(CALL.watch);
+    const t = got.trim();
+    if (t) { CALL.misses = 0; $('cNote').textContent = ''; return callHeard(t); }
+    if (CALL.ptt) { callState('idle', 'ما سمعتك 🤔 اضغط المايك وتكلم مرة ثانية'); return pttBtn('idle'); }
+    // الوضع التلقائي: لو ما سمع شي مرتين، نحوّل لـ "اضغط وتكلم"
+    if (++CALL.misses >= 2) { CALL.ptt = true; $('cNote').textContent = 'حوّلتك لوضع "اضغط وتكلم" عشان أسمعك أوضح 👍'; return callListen(); }
+    callListen();
+  };
+  // حماية: لو علّق المايك بدون أي صوت 12 ثانية
+  clearTimeout(CALL.watch);
+  CALL.watch = setTimeout(() => { if (CALL && CALL.rec === rec && !heardAny) { try { rec.stop(); } catch {} } }, CALL.ptt ? 30000 : 12000);
+  try { rec.start(); }
+  catch { CALL.rec = null; if (window.TARISH_DEMO) { CALL.demo = true; callListen(); } else { CALL.ptt = true; callState('idle', 'اضغط المايك وتكلم 🎙️'); pttBtn('idle'); } }
 }
 async function callHeard(text){
   if (!CALL || CALL.ended) return;
   CALL.msgs.push({ role: 'user', content: text }); callCap('u', text); callState('think', 'يفكر...');
   try {
-    const res = await callAI({ action: 'chat', voice: true, messages: CALL.msgs.slice(-12),
-      context: { courses: COURSES.map(c => c.name), pending: TASKS.filter(x => x.status !== 'done').slice(0, 10).map(x => ({ title: x.title, due: x.due_at })) } });
+    const res = await callAI({ action: 'chat', voice: true, messages: CALL.msgs.slice(-16), context: chatContext() });
+    if (!CALL || CALL.ended) return;
+    const ar = await runChatActions(res.actions);
+    if (ar.done.length) $('cNote').textContent = '✅ انحفظ: ' + ar.done.join(' · ');
     let reply = (res.reply || '').replace(/\n+/g, '، ');
-    if (res.choices && res.choices.length) reply += ' الخيارات: ' + res.choices.join('، ');
-    callSpeak(reply || 'ما سمعتك زين، تعيد؟');
+    callSpeak(reply || 'ما سمعتك زين، تعيد؟', res.audio);
   } catch (err) { callSpeak('صار عندي خطأ بسيط، تعيد كلامك؟'); }
 }
 function endCall(){
   if (!CALL) return;
-  CALL.ended = true; clearInterval(CALL.timer);
+  CALL.ended = true; clearInterval(CALL.timer); clearTimeout(CALL.watch);
   try { CALL.rec && CALL.rec.abort(); } catch {}
   try { window.speechSynthesis && speechSynthesis.cancel(); } catch {}
+  try { CALL.src && CALL.src.stop(); } catch {}
+  try { CALL.ctx && CALL.ctx.close(); } catch {}
   const dur = $('cTime').textContent, n = CALL.msgs.length;
   $('call').classList.add('hide'); CALL = null;
   if (n > 1) chatPush({ text: `📞 انتهت المكالمة (${dur}). تبي ألخّص لك اللي ذاكرناه؟`, acts: [['لخّص المكالمة', 'sum:call']] });
 }
 $('cEnd').onclick = endCall;
-$('cMute').onclick = () => { if (!CALL) return; CALL.muted = !CALL.muted; $('cMute').classList.toggle('off', CALL.muted); $('cMute').textContent = CALL.muted ? '🔇' : '🎙️'; if (!CALL.muted) callListen(); else { try { CALL.rec && CALL.rec.abort(); } catch {} callState('mute', 'المايك مكتوم 🔇'); } };
+$('cMute').onclick = () => {
+  if (!CALL) return;
+  if (CALL.ptt) {
+    if (CALL.rec) { try { CALL.rec.stop(); } catch {} return; }        // "خلصت"
+    if ($('cFace').classList.contains('think')) return;                 // طارش يفكر، انتظر
+    return startRec();                                                   // ضغطة المستخدم تشغّل المايك (يحتاجها الآيفون)
+  }
+  CALL.muted = !CALL.muted; $('cMute').classList.toggle('off', CALL.muted); $('cMute').textContent = CALL.muted ? '🔇' : '🎙️';
+  if (!CALL.muted) callListen(); else { try { CALL.rec && CALL.rec.abort(); } catch {} callState('mute', 'المايك مكتوم 🔇'); }
+};
 
 let REC = null;
 function startVoice(){
