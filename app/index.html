@@ -296,6 +296,9 @@ dialog .tprice{background:var(--soft)}
 .cb.ptt.rec{background:#EF9F27;color:#1B1745;animation:ring 1.4s infinite}
 .cface.idle{animation:bob 1.6s infinite alternate}
 #cNote{min-height:22px;color:#CFC8FF;max-width:560px}
+.authseg{display:flex;margin:6px 0 4px}.authseg button{flex:1;padding:8px 0;font-size:15px}
+input[type=password]::placeholder{direction:rtl;text-align:right}
+input[type=password]{padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);width:100%;font:inherit;color:inherit;direction:ltr;text-align:left}
 .dsk,.cphead{display:none!important}
 #dashView.chatmode>main{display:none}
 @media (min-width:980px){
@@ -371,16 +374,40 @@ html[data-theme=light] .bar2,html[data-theme=light] .tmring{background:#ECE9FB}
   <div class="card">
     <h1>هلا فيك 👋</h1>
     <p class="muted">ادخل حسابك وشوف واجباتك وجدولك ومكتبتك ومذكرتك.</p>
+    <div class="seg authseg" role="tablist"><button type="button" class="on" data-amode="in" role="tab">دخول</button><button type="button" data-amode="up" role="tab">حساب جديد</button></div>
     <form id="loginForm">
       <label for="email">إيميلك</label>
       <input id="email" type="email" required placeholder="name@example.com" autocomplete="email">
-      <div class="check">
-        <input id="agree" type="checkbox" required>
-        <label for="agree" style="margin:0;font-weight:400">قرأت <a href="../policies.html" target="_blank">السياسات والشروط وإخلاء المسؤولية</a> وموافق عليها</label>
+      <label for="pass">كلمة السر</label>
+      <input id="pass" type="password" required minlength="8" autocomplete="current-password" placeholder="8 أحرف أو أكثر">
+      <div id="upOnly" class="hide">
+        <label for="pass2">أعد كتابة كلمة السر</label>
+        <input id="pass2" type="password" minlength="8" autocomplete="new-password">
+        <div class="check">
+          <input id="agree" type="checkbox">
+          <label for="agree" style="margin:0;font-weight:400">قرأت <a href="../policies.html" target="_blank">السياسات والشروط وإخلاء المسؤولية</a> وموافق عليها</label>
+        </div>
       </div>
-      <button class="btn btn-brand" style="width:100%" type="submit" id="sendBtn">أرسل لي رابط الدخول</button>
+      <button class="btn btn-brand" style="width:100%;margin-top:14px" type="submit" id="sendBtn">دخول</button>
     </form>
+    <div style="margin-top:12px" class="small"><a href="#" id="forgotLink">نسيت كلمة السر؟</a></div>
     <div id="loginMsg"></div>
+  </div>
+</main>
+
+<!-- ===== كلمة سر جديدة ===== -->
+<main id="pwView" class="wrap hide">
+  <div class="card">
+    <h1>كلمة سر جديدة 🔑</h1>
+    <p class="muted">اكتب كلمة السر اللي تبيها لحسابك.</p>
+    <form id="pwForm">
+      <label for="np1">كلمة السر الجديدة</label>
+      <input id="np1" type="password" required minlength="8" autocomplete="new-password" placeholder="8 أحرف أو أكثر">
+      <label for="np2">أعد كتابتها</label>
+      <input id="np2" type="password" required minlength="8" autocomplete="new-password">
+      <button class="btn btn-brand" style="width:100%;margin-top:14px" type="submit" id="pwBtn">احفظ وادخل</button>
+    </form>
+    <div id="pwMsg"></div>
   </div>
 </main>
 
@@ -467,7 +494,7 @@ const QUOTA = 200 * 1024 * 1024;   // 200 ميجا لكل طالب في التج
 
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
-const views = ['loading','loginView','linkView','dashView'];
+const views = ['loading','loginView','pwView','linkView','dashView'];
 const show = v => { views.forEach(x => $(x).classList.toggle('hide', x !== v)); if (v !== 'dashView') { $('avatarBtn').classList.add('hide'); $('themeBtn').classList.add('hide'); } };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const note = (el, text, ok) => { $(el).innerHTML = `<div class="msg ${ok?'ok':'err'}">${esc(text)}</div>`; };
@@ -509,14 +536,58 @@ function must(res){ if (res.error) throw new Error('ما قدرنا نحفظ: ' 
 const nullIf = v => v === '' || v === undefined ? null : v;
 
 /* ================= الدخول والربط ================= */
+let AMODE = 'in', RECOVERY = /type=recovery/.test(location.hash);
+const AUTH_AR = m => /Invalid login credentials/i.test(m) ? 'الإيميل أو كلمة السر غلط. إذا كنت تدخل برابط الإيميل قبل، اضغط «نسيت كلمة السر» وسوّ كلمة سر جديدة.'
+  : /Email not confirmed/i.test(m) ? 'أكّد إيميلك أول من الرابط اللي وصلك (شيك السبام لو ما لقيته).'
+  : /already registered|already been registered/i.test(m) ? 'هذا الإيميل مسجّل عندنا. ادخل بكلمة السر، أو اضغط «نسيت كلمة السر».'
+  : /rate limit|security purposes/i.test(m) ? 'جربت كثير ورا بعض، انتظر دقيقة وجرّب مرة ثانية.'
+  : /Password should be/i.test(m) ? 'كلمة السر ضعيفة، خلها 8 أحرف أو أكثر.'
+  : m;
+function setAMode(m){
+  AMODE = m;
+  document.querySelectorAll('[data-amode]').forEach(b => b.classList.toggle('on', b.dataset.amode === m));
+  $('upOnly').classList.toggle('hide', m !== 'up');
+  $('pass2').required = $('agree').required = m === 'up';
+  $('pass').autocomplete = m === 'up' ? 'new-password' : 'current-password';
+  $('sendBtn').textContent = m === 'up' ? 'سوّ حسابي' : 'دخول';
+  $('loginMsg').innerHTML = '';
+}
+document.querySelectorAll('[data-amode]').forEach(b => b.addEventListener('click', () => setAMode(b.dataset.amode)));
 $('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const email = $('email').value.trim();
+  const email = $('email').value.trim(), password = $('pass').value;
+  if (AMODE === 'up' && password !== $('pass2').value) return note('loginMsg', 'كلمتين السر مو نفس الشي.', false);
   $('sendBtn').disabled = true;
-  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: APP_URL } });
-  $('sendBtn').disabled = false;
-  if (error) return note('loginMsg', 'ما قدرنا نرسل الرابط: ' + error.message, false);
-  note('loginMsg', 'أرسلنا لك رابط الدخول على ' + email + ' 📩 افتحه من نفس الجهاز.', true);
+  try {
+    if (AMODE === 'up') {
+      const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: APP_URL } });
+      if (error) throw error;
+      if (data.session) return route();
+      note('loginMsg', 'أرسلنا رابط تأكيد على ' + email + ' 📩 افتحه وبعدها ادخل بإيميلك وكلمة السر. (شيك السبام لو ما وصل)', true);
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      route();
+    }
+  } catch (err) { note('loginMsg', AUTH_AR(err.message || String(err)), false); }
+  finally { $('sendBtn').disabled = false; }
+});
+$('forgotLink').addEventListener('click', async e => {
+  e.preventDefault();
+  const email = $('email').value.trim();
+  if (!email || !$('email').checkValidity()) return note('loginMsg', 'اكتب إيميلك فوق أول، وبعدها اضغط «نسيت كلمة السر».', false);
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: APP_URL });
+  if (error) return note('loginMsg', AUTH_AR(error.message), false);
+  note('loginMsg', 'أرسلنا لك رابط على ' + email + ' تسوي منه كلمة سر جديدة 🔑', true);
+});
+$('pwForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if ($('np1').value !== $('np2').value) return note('pwMsg', 'كلمتين السر مو نفس الشي.', false);
+  $('pwBtn').disabled = true;
+  const { error } = await sb.auth.updateUser({ password: $('np1').value });
+  $('pwBtn').disabled = false;
+  if (error) return note('pwMsg', AUTH_AR(error.message), false);
+  RECOVERY = false; history.replaceState(null, '', location.pathname); route();
 });
 let SESSION_USER = null;
 function showLink(user){ SESSION_USER = user; show('linkView'); }
@@ -981,7 +1052,7 @@ function renderAcc(){
         : '<div class="empty"><b>📚</b>أضف موادك عشان ترتّب فيها واجباتك وجدولك وملفاتك.</div>'}</div>
     <div class="card"><h2>الخروج والخصوصية</h2>
       <p class="muted small">حذف الحساب يمسح كل بياناتك من طارش نهائياً: الواجبات والجدول والملفات والملاحظات، في الموقع والواتساب.</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" type="button" data-act="out">تسجيل خروج</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" type="button" data-act="pw">🔑 تغيير كلمة السر</button><button class="btn btn-ghost btn-sm" type="button" data-act="out">تسجيل خروج</button>
       <button class="btn btn-danger btn-sm" type="button" data-act="wipe">احذف حسابي وبياناتي</button></div></div>`;
   $('profForm').addEventListener('submit', async e => {
     e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
@@ -1003,6 +1074,7 @@ $('tab-acc').addEventListener('click', async e => {
   if (b.dataset.act === 'delc') openDlg('حذف مادة', `<p>تحذف مادة "<b>${esc(c.name)}</b>"؟ محاضراتها في الجدول بتنحذف، والواجبات والملفات بتبقى بدون مادة.</p>`, async () => {
     must(await sb.from('courses').delete().eq('id', c.id)); await loadAll(); flash('انحذفت المادة');
   }, 'احذف');
+  if (b.dataset.act === 'pw') return openDlg('تغيير كلمة السر', `<label>كلمة السر الجديدة</label><input type="password" name="p1" required minlength="8" autocomplete="new-password"><label>أعد كتابتها</label><input type="password" name="p2" required minlength="8" autocomplete="new-password">`, async d => { if (d.p1 !== d.p2) throw new Error('كلمتين السر مو نفس الشي.'); const { error } = await sb.auth.updateUser({ password: d.p1 }); if (error) throw new Error(AUTH_AR(error.message)); flash('تغيّرت كلمة السر ✅'); }, 'احفظ');
   if (b.dataset.act === 'out') { await sb.auth.signOut(); ST = null; show('loginView'); }
   if (b.dataset.act === 'wipe') openDlg('حذف الحساب نهائياً', `<p>هذا يمسح <b>كل</b> بياناتك وملفاتك من طارش، وما نقدر نرجعها.</p><label>اكتب كلمة <b>احذف</b> للتأكيد</label><input type="text" name="confirm" required autocomplete="off">`, async d => {
     if (d.confirm.trim() !== 'احذف') throw new Error('اكتب كلمة احذف بالضبط');
@@ -1573,7 +1645,7 @@ $('tab-chat').addEventListener('click', e => {
 });
 
 /* ================= وضع المكالمة (صوت بصوت) ================= */
-let CALL = null;
+let CALL = null, TTS_OK = null;   // TTS_OK: هل صوت طارش السعودي (Azure) مفعّل في الخادم؟
 function startCall(){
   if (CALL) return;
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1586,9 +1658,11 @@ function startCall(){
   try { CALL.ctx = new (window.AudioContext || window.webkitAudioContext)(); CALL.ctx.resume(); const b = CALL.ctx.createBuffer(1, 1, 22050), src = CALL.ctx.createBufferSource(); src.buffer = b; src.connect(CALL.ctx.destination); src.start(0); } catch {}
   const first = ST.name ? ST.name.split(' ')[0] : '';
   const hi = `هلا والله ${first}! كيف الحال؟ وش ودّك نسوي اليوم، نذاكر شي ولا نرتب يومك؟`;
+  // الآيفون ما يسمح بصوت المتصفح إلا إذا بدأ من ضغطة المستخدم، فنفتحه هنا بجملة فاضية
+  try { if (window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); speechSynthesis.getVoices(); } } catch {}
   callState('think', 'يتصل...');
-  if (window.TARISH_DEMO) return callSpeak(hi);
-  callAI({ action: 'tts', text: hi }).then(r => callSpeak(hi, r.audio)).catch(() => { if (CALL) CALL.noTTS = true; callSpeak(hi); });
+  if (window.TARISH_DEMO || TTS_OK === false) { CALL.noTTS = true; return callSpeak(hi); }
+  callAI({ action: 'tts', text: hi }).then(r => { TTS_OK = true; callSpeak(hi, r.audio); }).catch(() => { TTS_OK = false; if (CALL) { CALL.noTTS = true; callSpeak(hi); } });
 }
 function callState(st, label){ $('cFace').className = 'cface ' + st; $('cState').textContent = label; }
 function callCap(who, text){
@@ -1716,6 +1790,8 @@ $('cMute').onclick = () => {
   if (CALL.ptt) {
     if (CALL.rec) { try { CALL.rec.stop(); } catch {} return; }        // "خلصت"
     if ($('cFace').classList.contains('think')) return;                 // طارش يفكر، انتظر
+    try { if (window.speechSynthesis && !speechSynthesis.speaking) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch {}
+    try { CALL.ctx && CALL.ctx.resume(); } catch {}
     return startRec();                                                   // ضغطة المستخدم تشغّل المايك (يحتاجها الآيفون)
   }
   CALL.muted = !CALL.muted; $('cMute').classList.toggle('off', CALL.muted); $('cMute').textContent = CALL.muted ? '🔇' : '🎙️';
@@ -1776,12 +1852,13 @@ async function route(){
   show('loading');
   const { data: { session } } = await sb.auth.getSession();
   if (!session) return show('loginView');
+  if (RECOVERY) return show('pwView');
   const { data, error } = await sb.from('students').select('*').eq('auth_user_id', session.user.id).limit(1);
   if (error) { show('loginView'); return note('loginMsg', 'صار خطأ، جرّب مرة ثانية.', false); }
   if (!data.length) return showLink(session.user);
   ST = data[0]; show('dashView'); await loadAll();
 }
-sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_IN' && !ST) route(); });
+sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') { RECOVERY = true; return show('pwView'); } if (ev === 'SIGNED_IN' && !ST && !RECOVERY) route(); });
 route();
 </script>
 </body>
