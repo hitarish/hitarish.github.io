@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حسابي | طارش</title>
 <link rel="icon" href="../logo.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="طارش">
+<meta name="theme-color" content="#1B1745">
 <style>
 @font-face{font-family:'Saudi';src:url('../SaudiWeb-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Saudi';src:url('../SaudiWeb-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
@@ -492,7 +499,10 @@ const TARISH_WA = '966531964200';
 const APP_URL = 'https://hitarish.github.io/app/';
 const QUOTA = 200 * 1024 * 1024;   // 200 ميجا لكل طالب في التجربة
 
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+// الجلسة تنحفظ على الجهاز وتتجدد تلقائياً، عشان ما يطلب الدخول كل مرة
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+// لما يرجع الطالب للتطبيق بعد ما طلع منه، نجدد الجلسة بدل ما نطلعه
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { sb.auth.startAutoRefresh(); } catch {} } else { try { sb.auth.stopAutoRefresh(); } catch {} } });
 const $ = id => document.getElementById(id);
 const views = ['loading','loginView','pwView','linkView','dashView'];
 const show = v => { views.forEach(x => $(x).classList.toggle('hide', x !== v)); if (v !== 'dashView') { $('avatarBtn').classList.add('hide'); $('themeBtn').classList.add('hide'); } };
